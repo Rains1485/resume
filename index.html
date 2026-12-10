@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="赵梦卓的 AI 产品经理简历与作品集，包含电商客服 Agent、衡记与城市频率档案。">
+  <meta name="description" content="赵梦卓的 AI 产品经理简历与作品集，包含电商客服 Agent、衡记、城市频率档案、写作资料辅助 Agent 和线稿工作台。">
   <meta name="theme-color" content="#ffffff">
   <title>赵梦卓 · AI 产品经理</title>
   <link rel="stylesheet" href="style.css">
@@ -34,6 +34,8 @@
         <a href="ecommerce-agent.html#try-agent"><div><strong>电商客服 Agent</strong><span>多轮查单与售后确认</span></div><b>可现场测试</b></a>
         <a href="hengji.html"><div><strong>衡记</strong><span>饮食、训练与能量记录</span></div><b>已上线</b></a>
         <a href="#city-signal"><div><strong>城市频率档案</strong><span>城市生活偏好测评</span></div><b>可体验</b></a>
+        <a href="#writing-agent"><div><strong>写作资料辅助 Agent</strong><span>设定整理与冲突检查</span></div><b>可体验</b></a>
+        <a href="#drawing-agent"><div><strong>线稿工作台</strong><span>故事分镜与生图 Prompt</span></div><b>可体验</b></a>
       </aside>
     </section>
 
@@ -114,6 +116,53 @@
             <ul class="city-preview-tags" aria-label="参考城市"><li>杭州</li><li>成都</li><li>武汉</li></ul>
           </div>
           <figcaption>参考城市随答题结果变化</figcaption>
+        </figure>
+      </article>
+      <article id="writing-agent" class="project" aria-labelledby="writing-title">
+        <div class="project-copy">
+          <div class="project-meta"><p class="category">AI 工作流 · 写作辅助</p><span class="project-state live">线上可体验</span></div>
+          <h3 id="writing-title">写作资料辅助 Agent</h3>
+          <p class="project-lead">把分散的人物、世界观和时间线整理为带出处的设定卡，在动笔前发现矛盾。</p>
+          <dl class="project-evidence">
+            <div><dt>产品设计</dt><dd>设计 6 步流程，从澄清目标、分层检索到组装设定包，提供设定对齐与创意发散两种模式。</dd></div>
+            <div><dt>体验内容</dt><dd>用 DeepSeek 整理原创示例或自带资料，输出设定卡、引用与待核对项。原型的 6 项本地流程检查通过。</dd></div>
+          </dl>
+          <div class="case-actions">
+            <a class="button secondary" href="https://udify.app/chat/7LibZJzOhLXWOib4" target="_blank" rel="noopener noreferrer">体验设定整理</a>
+          </div>
+        </div>
+        <figure class="project-visual agent-visual">
+          <div class="conversation">
+            <div class="conversation-title"><span>潮汐档案馆</span><span class="sample">设定冲突示例</span></div>
+            <p class="bubble user">帮我整理这一章的时间线。</p>
+            <div class="bubble bot">
+              <p>两份资料给出了不同的航道关闭时间。</p>
+              <ol class="order-list">
+                <li><span>作者确认的设定</span><b>23:40</b></li>
+                <li><span>第一章草稿</span><b>23:55</b></li>
+              </ol>
+            </div>
+            <p class="bubble bot latest">保留两个出处，等作者确认。</p>
+          </div>
+          <figcaption>原创示例 · 一致性检查</figcaption>
+        </figure>
+      </article>
+      <article id="drawing-agent" class="project" aria-labelledby="drawing-title">
+        <div class="project-copy">
+          <div class="project-meta"><p class="category">AI 工作流 · 漫画创作</p><span class="project-state live">线上可体验</span></div>
+          <h3 id="drawing-title">线稿工作台</h3>
+          <p class="project-lead">把一句故事想法拆成连贯的漫画分镜，让每格都有可执行的生图指令。</p>
+          <dl class="project-evidence">
+            <div><dt>产品设计</dt><dd>复用角色和画风参考，先选少量分镜试画，再按确认的画风批量出图，减少整组返工。</dd></div>
+            <div><dt>体验内容</dt><dd>用 DeepSeek 从创意生成 6 格分镜、逐格生图 Prompt 和发布文案。旁边展示工作台的已有成图。</dd></div>
+          </dl>
+          <div class="case-actions">
+            <a class="button secondary" href="https://udify.app/chat/ycGkRLl7GDFBiyAA" target="_blank" rel="noopener noreferrer">体验分镜生成</a>
+          </div>
+        </div>
+        <figure class="project-visual city-visual">
+          <img class="comic-panel" src="drawing-sample.png" alt="黑白线稿分镜，一位队友给坐在长凳上的女孩递上一杯水" loading="lazy">
+          <figcaption>《最后一盏灯》第 4 格 · 已生成样图</figcaption>
         </figure>
       </article>
     </section>

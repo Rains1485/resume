@@ -49,6 +49,7 @@ h2 { font-size: clamp(1.42rem, 3vw, 1.86rem); letter-spacing: -.04em; }
 .project-visual { position: relative; display: grid; align-content: center; justify-items: center; min-height: 350px; padding: 25px 22px 15px; border: 1px solid #dfe7ef; border-radius: 17px; overflow: hidden; }
 .agent-visual { background: #edf2f8; }
 .city-visual { background: #e9f2ee; }
+.comic-panel { display: block; width: min(100%, 200px); height: 282px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 .city-preview { width: min(100%, 315px); background: #18352e; color: #f5faf7; border-radius: 14px; padding: 21px; }
 .city-preview-label { margin: 0 0 8px; color: #a9dec5; font-size: .79rem; }
 .city-preview-title { margin: 0; font-size: 1.65rem; font-weight: 720; line-height: 1.25; }
