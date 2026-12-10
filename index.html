@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="赵梦卓的 AI 产品经理简历与作品集，包含电商客服 Agent、衡记、城市频率档案、写作资料辅助 Agent 和线稿工作台。">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f6f3eb">
   <title>赵梦卓 · AI 产品经理</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -20,155 +20,80 @@
   </header>
   <main id="main" class="wrap">
     <section id="top" class="intro portfolio-intro" aria-labelledby="headline">
-      <div>
-        <p class="role">赵梦卓 · 求职方向为 AI 产品经理</p>
-        <h1 id="headline">AI 产品设计<br><span>与项目实践</span></h1>
-        <p class="intro-line">大连理工大学硕士在读，2029 届。项目经历包括电商客服 Agent、饮食训练记录 App 和城市生活偏好测评。</p>
-        <div class="actions">
-          <a class="button primary" href="#projects">查看重点案例</a>
-          <a class="button" href="resume-zh.pdf" download="赵梦卓-中文简历.pdf">下载中文简历</a>
-        </div>
+      <p class="role">赵梦卓 · 求职方向为 AI 产品经理</p>
+      <h1 id="headline"><i>AI</i> 产品设计与项目实践</h1>
+      <p class="intro-line">你好，我是赵梦卓，大连理工大学建筑设计硕士在读，预计 2029 年毕业。我的项目涵盖电商客服、健康记录、城市生活测评，以及写作资料整理和漫画分镜生成。我负责从需求梳理、流程设计到原型验证。</p>
+      <div class="actions">
+        <a class="button primary" href="#projects">查看重点案例</a>
+        <a class="button" href="resume-zh.pdf" download="赵梦卓-中文简历.pdf">下载中文简历</a>
+        <button class="button project-trigger" type="button" popovertarget="project-menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>项目一览</button>
       </div>
-      <aside class="project-index" aria-label="项目入口">
-        <h2>项目一览</h2>
-        <a href="ecommerce-agent.html#try-agent"><div><strong>电商客服 Agent</strong><span>多轮查单与售后确认</span></div><b>可现场测试</b></a>
-        <a href="hengji.html"><div><strong>衡记</strong><span>饮食、训练与能量记录</span></div><b>已上线</b></a>
-        <a href="#city-signal"><div><strong>城市频率档案</strong><span>城市生活偏好测评</span></div><b>可体验</b></a>
-        <a href="#writing-agent"><div><strong>写作资料辅助 Agent</strong><span>设定整理与冲突检查</span></div><b>可体验</b></a>
-        <a href="#drawing-agent"><div><strong>线稿工作台</strong><span>故事分镜与生图 Prompt</span></div><b>可体验</b></a>
-      </aside>
+      <div id="project-menu" popover role="dialog" aria-labelledby="project-menu-title">
+        <div class="portal-heading">
+          <h2 id="project-menu-title">项目一览</h2>
+          <button type="button" popovertarget="project-menu" popovertargetaction="hide" aria-label="关闭项目一览" autofocus>×</button>
+        </div>
+        <ul class="portal-list">
+            <li><a href="ecommerce-agent.html#try-agent"><span><strong>电商客服 Agent</strong><small>电商售后</small></span><span class="portal-link-label">现场测试 <span aria-hidden="true">↗</span></span></a></li>
+            <li><a href="https://rains1485.github.io/hengji/" target="_blank" rel="noopener noreferrer"><span><strong>衡记</strong><small>移动端健康记录</small></span><span class="portal-link-label">打开衡记 <span aria-hidden="true">↗</span></span></a></li>
+            <li><a href="https://rains1485.github.io/city-signal/" target="_blank" rel="noopener noreferrer"><span><strong>城市频率档案</strong><small>互动测评</small></span><span class="portal-link-label">开始测评 <span aria-hidden="true">↗</span></span></a></li>
+            <li><a href="https://udify.app/chat/7LibZJzOhLXWOib4" target="_blank" rel="noopener noreferrer"><span><strong>写作资料辅助 Agent</strong><small>写作工作流</small></span><span class="portal-link-label">体验设定整理 <span aria-hidden="true">↗</span></span></a></li>
+            <li><a href="https://udify.app/chat/ycGkRLl7GDFBiyAA" target="_blank" rel="noopener noreferrer"><span><strong>线稿工作台</strong><small>漫画创作</small></span><span class="portal-link-label">体验分镜生成 <span aria-hidden="true">↗</span></span></a></li>
+        </ul>
+      </div>
     </section>
 
     <section id="projects" aria-labelledby="projects-title">
-      <div class="section-head">
-        <h2 id="projects-title">重点案例</h2>
-      </div>
-      <article class="project" aria-labelledby="agent-title">
-        <div class="project-copy">
-          <div class="project-meta"><p class="category">AI 工作流 · 电商售后</p><span class="project-state live">可现场测试</span></div>
-          <h3 id="agent-title">电商客服 Agent</h3>
-          <p class="project-lead">买家只说「那件黑色卫衣」时，助手也能先找候选，再确认是哪一单。</p>
-          <dl class="project-evidence">
-            <div><dt>我的工作</dt><dd>梳理客服流程，用 Dify 搭建查单和退换货确认，补上多轮订单选择。</dd></div>
-            <div><dt>验证结果</dt><dd>在 WooCommerce 测试店验证同款订单选择、状态更新和账号隔离。</dd></div>
-          </dl>
+      <div class="section-head"><h2 id="projects-title">重点案例</h2></div>
+      <div class="project-grid">
+        <article id="ecommerce" class="project" aria-labelledby="ecommerce-title">
+          <p class="category">电商售后</p>
+          <h3 id="ecommerce-title">电商客服 Agent</h3>
+          <p class="project-lead">根据商品线索多轮查单，处理退换货确认与人工接续。</p>
           <div class="case-actions">
-            <a class="button primary secondary" href="ecommerce-agent.html#try-agent">现场测试</a>
-            <a class="button secondary" href="ecommerce-agent.html">查看查单案例</a>
+            <a class="card-link" href="ecommerce-agent.html#try-agent">现场测试 <span aria-hidden="true">↗</span></a>
+            <a class="card-link secondary-link" href="ecommerce-agent.html">查单案例 <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-        <figure class="project-visual agent-visual">
-          <div class="conversation">
-            <div class="conversation-title"><span class="agent-mark" aria-hidden="true">A</span><span>订单查询</span><span class="sample">测试数据</span></div>
-            <p class="bubble user">我买的黑色卫衣发货了吗？</p>
-            <div class="bubble bot">
-              <p>我找到两笔可能的订单。</p>
-              <ol class="order-list">
-                <li><span>黑色卫衣 <small>W012</small></span><b>待发货</b></li>
-                <li><span>黑色卫衣 <small>W013</small></span><b>已完成</b></li>
-              </ol>
-            </div>
-            <p class="bubble user short">第一个</p>
-            <p class="bubble bot latest">订单 W012 目前<strong>待发货</strong>。</p>
-          </div>
-          <figcaption>本地测试对话节选</figcaption>
-        </figure>
-      </article>
-
-      <article class="project" aria-labelledby="hengji-title">
-        <div class="project-copy">
-          <div class="project-meta"><p class="category">移动网页 App · 健康记录</p><span class="project-state live">线上可体验</span></div>
+        </article>
+        <article id="hengji" class="project" aria-labelledby="hengji-title">
+          <p class="category">移动端健康记录</p>
           <h3 id="hengji-title">衡记</h3>
-          <p class="project-lead">从自己的减脂与训练记录出发，把记餐、训练和每日能量收支放进同一页。</p>
-          <dl class="project-evidence">
-            <div><dt>我的工作</dt><dd>设计拍照记餐和自选运动，借助 Figma 确认首页结构，再迭代到 App。</dd></div>
-            <div><dt>验证结果</dt><dd>确认运动模块能按设置显示，记录刷新后仍保留，并发布到 GitHub Pages。</dd></div>
-          </dl>
+          <p class="project-lead">拍照记餐、自定义运动模块，汇总每日能量收支。</p>
           <div class="case-actions">
-            <a class="button secondary" href="hengji.html">查看衡记案例</a>
-            <a class="button secondary" href="https://rains1485.github.io/hengji/" target="_blank" rel="noopener noreferrer">打开衡记</a>
+            <a class="card-link" href="https://rains1485.github.io/hengji/" target="_blank" rel="noopener noreferrer">打开衡记 <span aria-hidden="true">↗</span></a>
+            <a class="card-link secondary-link" href="hengji.html">项目案例 <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-        <figure class="project-visual hengji-visual">
-          <div class="phone"><img src="hengji-home.png" alt="衡记手机首页，展示深蓝能量卡、薄荷绿拍照按钮、饮食列表与运动模块" width="390" height="1297" loading="lazy"></div>
-          <figcaption>线上界面 · 示例记录</figcaption>
-        </figure>
-      </article>
-
-      <article id="city-signal" class="project" aria-labelledby="city-title">
-        <div class="project-copy">
-          <div class="project-meta"><p class="category">互动测评 · 城市生活</p><span class="project-state live">线上可体验</span></div>
-          <h3 id="city-title">城市频率档案</h3>
-          <p class="project-lead">把「我适合住在哪座城市」拆成日常选择，帮助用户梳理工作机会、生活节奏与居住环境的取舍。</p>
-          <dl class="project-evidence">
-            <div><dt>我的工作</dt><dd>设计 20 道情境题和 6 类偏好画像，按选项分布呈现主要倾向、参考城市与选择时需要留意的因素。</dd></div>
-            <div><dt>交互设计</dt><dd>支持返回改答、续答、查看已保存结果和分享。并列时同时提示相关倾向。</dd></div>
-          </dl>
+        </article>
+        <article id="city-signal" class="project" aria-labelledby="city-signal-title">
+          <p class="category">互动测评</p>
+          <h3 id="city-signal-title">城市频率档案</h3>
+          <p class="project-lead">通过 20 道情境题梳理城市生活偏好，输出 6 类参考画像。</p>
           <div class="case-actions">
-            <a class="button secondary" href="https://rains1485.github.io/city-signal/" target="_blank" rel="noopener noreferrer">开始城市测评</a>
+            <a class="card-link" href="https://rains1485.github.io/city-signal/" target="_blank" rel="noopener noreferrer">开始测评 <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-        <figure class="project-visual city-visual">
-          <div class="city-preview">
-            <p class="city-preview-label">结果示例</p>
-            <p class="city-preview-title">光合生长者</p>
-            <p class="city-preview-description">看重职业发展，也想留出自己的生活时间。</p>
-            <ul class="city-preview-tags" aria-label="参考城市"><li>杭州</li><li>成都</li><li>武汉</li></ul>
-          </div>
-          <figcaption>参考城市随答题结果变化</figcaption>
-        </figure>
-      </article>
-      <article id="writing-agent" class="project" aria-labelledby="writing-title">
-        <div class="project-copy">
-          <div class="project-meta"><p class="category">AI 工作流 · 写作辅助</p><span class="project-state live">线上可体验</span></div>
-          <h3 id="writing-title">写作资料辅助 Agent</h3>
-          <p class="project-lead">把分散的人物、世界观和时间线整理为带出处的设定卡，在动笔前发现矛盾。</p>
-          <dl class="project-evidence">
-            <div><dt>产品设计</dt><dd>设计 6 步流程，从澄清目标、分层检索到组装设定包，提供设定对齐与创意发散两种模式。</dd></div>
-            <div><dt>体验内容</dt><dd>用 DeepSeek 整理原创示例或自带资料，输出设定卡、引用与待核对项。原型的 6 项本地流程检查通过。</dd></div>
-          </dl>
+        </article>
+        <article id="writing-agent" class="project" aria-labelledby="writing-agent-title">
+          <p class="category">写作工作流</p>
+          <h3 id="writing-agent-title">写作资料辅助 Agent</h3>
+          <p class="project-lead">用 DeepSeek 整理人物设定与原文出处，找出时间线冲突。</p>
           <div class="case-actions">
-            <a class="button secondary" href="https://udify.app/chat/7LibZJzOhLXWOib4" target="_blank" rel="noopener noreferrer">体验设定整理</a>
+            <a class="card-link" href="https://udify.app/chat/7LibZJzOhLXWOib4" target="_blank" rel="noopener noreferrer">体验设定整理 <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-        <figure class="project-visual agent-visual">
-          <div class="conversation">
-            <div class="conversation-title"><span>潮汐档案馆</span><span class="sample">设定冲突示例</span></div>
-            <p class="bubble user">帮我整理这一章的时间线。</p>
-            <div class="bubble bot">
-              <p>两份资料给出了不同的航道关闭时间。</p>
-              <ol class="order-list">
-                <li><span>作者确认的设定</span><b>23:40</b></li>
-                <li><span>第一章草稿</span><b>23:55</b></li>
-              </ol>
-            </div>
-            <p class="bubble bot latest">保留两个出处，等作者确认。</p>
-          </div>
-          <figcaption>原创示例 · 一致性检查</figcaption>
-        </figure>
-      </article>
-      <article id="drawing-agent" class="project" aria-labelledby="drawing-title">
-        <div class="project-copy">
-          <div class="project-meta"><p class="category">AI 工作流 · 漫画创作</p><span class="project-state live">线上可体验</span></div>
-          <h3 id="drawing-title">线稿工作台</h3>
-          <p class="project-lead">把一句故事想法拆成连贯的漫画分镜，让每格都有可执行的生图指令。</p>
-          <dl class="project-evidence">
-            <div><dt>产品设计</dt><dd>复用角色和画风参考，先选少量分镜试画，再按确认的画风批量出图，减少整组返工。</dd></div>
-            <div><dt>体验内容</dt><dd>用 DeepSeek 从创意生成 6 格分镜、逐格生图 Prompt 和发布文案。旁边展示工作台的已有成图。</dd></div>
-          </dl>
+        </article>
+        <article id="drawing-agent" class="project" aria-labelledby="drawing-agent-title">
+          <p class="category">漫画创作</p>
+          <h3 id="drawing-agent-title">线稿工作台</h3>
+          <p class="project-lead">用 DeepSeek 把创意拆成 6 格分镜、逐格生图指令和发布文案。</p>
           <div class="case-actions">
-            <a class="button secondary" href="https://udify.app/chat/ycGkRLl7GDFBiyAA" target="_blank" rel="noopener noreferrer">体验分镜生成</a>
+            <a class="card-link" href="https://udify.app/chat/ycGkRLl7GDFBiyAA" target="_blank" rel="noopener noreferrer">体验分镜生成 <span aria-hidden="true">↗</span></a>
+            <a class="card-link secondary-link" href="drawing-sample.png" target="_blank" rel="noopener noreferrer">查看成图 <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-        <figure class="project-visual city-visual">
-          <img class="comic-panel" src="drawing-sample.png" alt="黑白线稿分镜，一位队友给坐在长凳上的女孩递上一杯水" loading="lazy">
-          <figcaption>《最后一盏灯》第 4 格 · 已生成样图</figcaption>
-        </figure>
-      </article>
+        </article>
+      </div>
     </section>
 
     <section id="education" class="profile" aria-labelledby="education-title">
-      <div class="section-head"><h2 id="education-title">教育与技能</h2></div>
+      <div class="section-head"><h2 id="education-title">教育经历与技能掌握</h2></div>
       <div class="profile-grid">
         <div class="education">
           <div><h3>大连理工大学</h3><span class="education-date">2026.09–2029.06（预计）</span><p>建筑设计 · 硕士 · 985、双一流</p></div>
