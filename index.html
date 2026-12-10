@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="赵梦卓的 AI 产品经理简历与作品集，包含电商客服 Agent 和衡记项目。">
+  <meta name="theme-color" content="#ffffff">
+  <title>赵梦卓 · AI 产品经理</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="portfolio-home">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true">赵</span><span>赵梦卓</span></a>
+      <nav aria-label="页面导航">
+        <a href="#projects">重点案例</a><a href="#methods">产品方法</a><a href="resume-zh.pdf" target="_blank" rel="noopener noreferrer">简历</a><a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section id="top" class="intro portfolio-intro" aria-labelledby="headline">
+      <div>
+        <p class="role">赵梦卓 · 求职方向为 AI 产品经理</p>
+        <h1 id="headline">AI 产品设计<br><span>与项目实践</span></h1>
+        <p class="intro-line">大连理工大学硕士在读，2029 届。聚焦对话工作流和移动端交互，做过电商客服 Agent 与饮食训练记录 App。</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">查看重点案例</a>
+          <a class="button" href="resume-zh.pdf" download="赵梦卓-中文简历.pdf">下载中文简历</a>
+        </div>
+      </div>
+      <aside class="project-index" aria-label="项目入口">
+        <h2>项目一览</h2>
+        <a href="ecommerce-agent.html#try-agent"><div><strong>电商客服 Agent</strong><span>多轮查单与售后确认</span></div><b>可现场测试</b></a>
+        <a href="hengji.html"><div><strong>衡记</strong><span>饮食、训练与能量记录</span></div><b>已上线</b></a>
+      </aside>
+    </section>
+
+    <section id="methods" class="methods" aria-labelledby="methods-title">
+      <div class="section-head"><h2 id="methods-title">产品方法</h2></div>
+      <div class="method-grid">
+        <article><h3>需求拆解</h3><p>把「它听不懂我说的那单」拆成查找候选、确认订单和接续追问。</p></article>
+        <article><h3>交互与边界</h3><p>查单有歧义就追问，售后提交先确认，拍照估算支持人工修正。</p></article>
+        <article><h3>验证与交付</h3><p>用 WooCommerce 测试订单核对状态变化，用 Figma 和手机界面验收记录流程。</p></article>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">重点案例</h2>
+      </div>
+      <article class="project" aria-labelledby="agent-title">
+        <div class="project-copy">
+          <div class="project-meta"><p class="category">AI 工作流 · 电商售后</p><span class="project-state live">可现场测试</span></div>
+          <h3 id="agent-title">电商客服 Agent</h3>
+          <p class="project-lead">买家只说「那件黑色卫衣」时，助手也能先找候选，再确认是哪一单。</p>
+          <dl class="project-evidence">
+            <div><dt>我的工作</dt><dd>梳理客服流程，用 Dify 搭建查单和退换货确认，补上多轮订单选择。</dd></div>
+            <div><dt>验证结果</dt><dd>在 WooCommerce 测试店验证同款订单选择、状态更新和账号隔离。</dd></div>
+          </dl>
+          <div class="case-actions">
+            <a class="button primary secondary" href="ecommerce-agent.html#try-agent">现场测试</a>
+            <a class="button secondary" href="ecommerce-agent.html">查看查单案例</a>
+          </div>
+        </div>
+        <figure class="project-visual agent-visual">
+          <div class="conversation">
+            <div class="conversation-title"><span class="agent-mark" aria-hidden="true">A</span><span>订单查询</span><span class="sample">测试数据</span></div>
+            <p class="bubble user">我买的黑色卫衣发货了吗？</p>
+            <div class="bubble bot">
+              <p>我找到两笔可能的订单。</p>
+              <ol class="order-list">
+                <li><span>黑色卫衣 <small>W012</small></span><b>待发货</b></li>
+                <li><span>黑色卫衣 <small>W013</small></span><b>已完成</b></li>
+              </ol>
+            </div>
+            <p class="bubble user short">第一个</p>
+            <p class="bubble bot latest">订单 W012 目前<strong>待发货</strong>。</p>
+          </div>
+          <figcaption>本地测试对话节选</figcaption>
+        </figure>
+      </article>
+
+      <article class="project" aria-labelledby="hengji-title">
+        <div class="project-copy">
+          <div class="project-meta"><p class="category">移动网页 App · 健康记录</p><span class="project-state live">线上可体验</span></div>
+          <h3 id="hengji-title">衡记</h3>
+          <p class="project-lead">从自己的减脂与训练记录出发，把记餐、训练和每日能量收支放进同一页。</p>
+          <dl class="project-evidence">
+            <div><dt>我的工作</dt><dd>设计拍照记餐和自选运动，借助 Figma 确认首页结构，再迭代到 App。</dd></div>
+            <div><dt>验证结果</dt><dd>确认运动模块能按设置显示，记录刷新后仍保留，并发布到 GitHub Pages。</dd></div>
+          </dl>
+          <div class="case-actions">
+            <a class="button secondary" href="hengji.html">查看衡记案例</a>
+            <a class="button secondary" href="https://rains1485.github.io/hengji/" target="_blank" rel="noopener noreferrer">打开衡记</a>
+          </div>
+        </div>
+        <figure class="project-visual hengji-visual">
+          <div class="phone"><img src="hengji-home.png" alt="衡记手机首页，展示深蓝能量卡、薄荷绿拍照按钮、饮食列表与运动模块" width="390" height="1297" loading="lazy"></div>
+          <figcaption>线上界面 · 示例记录</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section id="education" class="profile" aria-labelledby="education-title">
+      <div class="section-head"><h2 id="education-title">教育与技能</h2></div>
+      <div class="profile-grid">
+        <div class="education">
+          <div><h3>大连理工大学</h3><span class="education-date">2026.09–2029.06（预计）</span><p>建筑设计 · 硕士 · 985、双一流</p></div>
+          <div><h3>河南大学</h3><span class="education-date">2021.09–2026.06</span><p>建筑学 · 本科 · 双一流</p></div>
+        </div>
+        <ul class="skills" aria-label="主要技能">
+          <li>需求梳理</li><li>Dify 工作流</li><li>Figma 原型</li><li>场景验收</li><li>Python 基础</li><li>SQL 基础</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer id="contact" class="career-footer">
+    <div class="wrap career-grid">
+      <div class="career-intro">
+        <p>求职方向</p>
+        <h2>AI 产品经理</h2>
+        <p>关注 AI 在实际业务中的落地，期待参与从需求分析、工作流设计到上线验证的产品工作。</p>
+      </div>
+      <div class="contact-list" aria-label="联系方式与简历">
+        <a href="mailto:zhaomengzhuo2004@163.com"><span>邮箱</span><strong>zhaomengzhuo2004@163.com</strong></a>
+        <a href="tel:17538976492"><span>手机</span><strong>17538976492</strong></a>
+        <a href="resume-zh.pdf" target="_blank" rel="noopener noreferrer"><span>中文简历</span><strong>查看 PDF</strong></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

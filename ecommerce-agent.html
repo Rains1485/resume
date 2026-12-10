@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="赵梦卓的电商客服 Agent 项目案例，围绕多轮查单、售后确认和测试验证。">
+  <title>电商客服 Agent · 赵梦卓</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">赵</span><span>赵梦卓</span></a>
+      <nav aria-label="页面导航"><a href="./#projects">全部项目</a><a href="./#contact">联系</a></nav>
+    </div>
+  </header>
+  <main class="case-page" id="main">
+    <p class="role">个人项目 · AI 工作流</p>
+    <h1>电商客服 Agent</h1>
+    <p class="intro-line">用 Dify 搭建客服流程，并用 WooCommerce 测试店验证多轮查单。</p>
+    <section class="case-section" id="try-agent" aria-labelledby="try-agent-title">
+      <h2 id="try-agent-title">现场测试</h2>
+      <div class="demo-panel">
+        <p>在下方聊天框里依次发送这两句。演示使用模拟订单。</p>
+        <ol class="demo-prompts">
+          <li>我买的黑色运动鞋发货了吗？</li>
+          <li>第一个</li>
+        </ol>
+        <p>第一轮应列出两笔黑色运动鞋订单，第二轮应选中 <strong>A102</strong> 并回复「待发货」。</p>
+        <a class="button" href="https://udify.app/chat/JWC9uOgnAUEpsRsX" target="_blank" rel="noopener noreferrer">在独立聊天页打开</a>
+        <iframe class="demo-frame" src="https://udify.app/chatbot/JWC9uOgnAUEpsRsX" title="电商客服 Agent 现场测试" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2>用户卡在哪</h2>
+      <p>买家常用「我买的黑色卫衣」来描述订单。试用原型时，只能靠指定订单号或固定词汇确认订单，接着追问也容易丢掉上下文。</p>
+    </section>
+    <section class="case-section">
+      <h2>怎么设计</h2>
+      <ol>
+        <li>先根据商品和状态缩小订单范围，多笔匹配时给出候选项。</li>
+        <li>让用户用「第一个」选中订单，并在后续对话里沿用已确认的订单。</li>
+        <li>退换货先展示申请确认卡。复杂问题整理成工单，留给人工接续。</li>
+      </ol>
+    </section>
+    <section class="case-section">
+      <h2>测试店验证</h2>
+      <dl class="case-checks">
+        <div><dt>同款订单</dt><dd>两笔黑色卫衣订单都命中，助手列出候选并等用户选择。</dd></div>
+        <div><dt>多轮确认</dt><dd>回复「第一个」，助手选中 W012 并返回「待发货」。</dd></div>
+        <div><dt>状态更新</dt><dd>在测试店将 W012 改为「已完成」后，继续追问能查到新状态。</dd></div>
+        <div><dt>订单归属</dt><dd>另一个测试账号的订单未进入当前买家的查询结果。</dd></div>
+      </dl>
+      <p class="case-note">测试店使用虚拟订单。WooCommerce 联调在本机执行，Dify 云端应用仍使用原模拟服务。</p>
+    </section>
+    <div class="case-footer"><a class="button" href="./#projects">返回项目</a></div>
+  </main>
+</body>
+</html>
