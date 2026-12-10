@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="赵梦卓的 AI 产品经理简历与作品集，包含电商客服 Agent 和衡记项目。">
+  <meta name="description" content="赵梦卓的 AI 产品经理简历与作品集，包含电商客服 Agent、衡记与城市频率档案。">
   <meta name="theme-color" content="#ffffff">
   <title>赵梦卓 · AI 产品经理</title>
   <link rel="stylesheet" href="style.css">
@@ -23,7 +23,7 @@
       <div>
         <p class="role">赵梦卓 · 求职方向为 AI 产品经理</p>
         <h1 id="headline">AI 产品设计<br><span>与项目实践</span></h1>
-        <p class="intro-line">大连理工大学硕士在读，2029 届。聚焦对话工作流和移动端交互，做过电商客服 Agent 与饮食训练记录 App。</p>
+        <p class="intro-line">大连理工大学硕士在读，2029 届。项目经历包括电商客服 Agent、饮食训练记录 App 和城市生活偏好测评。</p>
         <div class="actions">
           <a class="button primary" href="#projects">查看重点案例</a>
           <a class="button" href="resume-zh.pdf" download="赵梦卓-中文简历.pdf">下载中文简历</a>
@@ -33,6 +33,7 @@
         <h2>项目一览</h2>
         <a href="ecommerce-agent.html#try-agent"><div><strong>电商客服 Agent</strong><span>多轮查单与售后确认</span></div><b>可现场测试</b></a>
         <a href="hengji.html"><div><strong>衡记</strong><span>饮食、训练与能量记录</span></div><b>已上线</b></a>
+        <a href="#city-signal"><div><strong>城市频率档案</strong><span>城市生活偏好测评</span></div><b>可体验</b></a>
       </aside>
     </section>
 
@@ -89,6 +90,30 @@
         <figure class="project-visual hengji-visual">
           <div class="phone"><img src="hengji-home.png" alt="衡记手机首页，展示深蓝能量卡、薄荷绿拍照按钮、饮食列表与运动模块" width="390" height="1297" loading="lazy"></div>
           <figcaption>线上界面 · 示例记录</figcaption>
+        </figure>
+      </article>
+
+      <article id="city-signal" class="project" aria-labelledby="city-title">
+        <div class="project-copy">
+          <div class="project-meta"><p class="category">互动测评 · 城市生活</p><span class="project-state live">线上可体验</span></div>
+          <h3 id="city-title">城市频率档案</h3>
+          <p class="project-lead">把「我适合住在哪座城市」拆成日常选择，帮助用户梳理工作机会、生活节奏与居住环境的取舍。</p>
+          <dl class="project-evidence">
+            <div><dt>我的工作</dt><dd>设计 20 道情境题和 6 类偏好画像，按选项分布呈现主要倾向、参考城市与选择时需要留意的因素。</dd></div>
+            <div><dt>交互设计</dt><dd>支持返回改答、续答、查看已保存结果和分享。并列时同时提示相关倾向。</dd></div>
+          </dl>
+          <div class="case-actions">
+            <a class="button secondary" href="https://rains1485.github.io/city-signal/" target="_blank" rel="noopener noreferrer">开始城市测评</a>
+          </div>
+        </div>
+        <figure class="project-visual city-visual">
+          <div class="city-preview">
+            <p class="city-preview-label">结果示例</p>
+            <p class="city-preview-title">光合生长者</p>
+            <p class="city-preview-description">看重职业发展，也想留出自己的生活时间。</p>
+            <ul class="city-preview-tags" aria-label="参考城市"><li>杭州</li><li>成都</li><li>武汉</li></ul>
+          </div>
+          <figcaption>参考城市随答题结果变化</figcaption>
         </figure>
       </article>
     </section>

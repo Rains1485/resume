@@ -48,6 +48,13 @@ h2 { font-size: clamp(1.42rem, 3vw, 1.86rem); letter-spacing: -.04em; }
 .points li::marker { color: #427d6d; }
 .project-visual { position: relative; display: grid; align-content: center; justify-items: center; min-height: 350px; padding: 25px 22px 15px; border: 1px solid #dfe7ef; border-radius: 17px; overflow: hidden; }
 .agent-visual { background: #edf2f8; }
+.city-visual { background: #e9f2ee; }
+.city-preview { width: min(100%, 315px); background: #18352e; color: #f5faf7; border-radius: 14px; padding: 21px; }
+.city-preview-label { margin: 0 0 8px; color: #a9dec5; font-size: .79rem; }
+.city-preview-title { margin: 0; font-size: 1.65rem; font-weight: 720; line-height: 1.25; }
+.city-preview-description { margin: 10px 0 16px; }
+.city-preview-tags { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 0; list-style: none; }
+.city-preview-tags li { padding: 3px 8px; background: #2e5144; border-radius: 5px; font-size: .83rem; }
 figcaption { margin-top: 10px; color: var(--muted); font-size: .81rem; }
 .conversation { width: min(100%, 360px); padding: 13px; background: #fff; border: 1px solid #dce5ec; border-radius: 14px; box-shadow: 0 8px 24px #13243b13; }
 .conversation-title { display: flex; gap: 8px; align-items: center; font-size: .9rem; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
