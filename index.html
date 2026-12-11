@@ -6,7 +6,7 @@
   <meta name="description" content="赵梦卓的 AI 产品经理简历与作品集，包含电商客服 Agent、衡记、城市频率档案、写作资料辅助 Agent 和线稿工作台。">
   <meta name="theme-color" content="#f6f3eb">
   <title>赵梦卓 · AI 产品经理</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=diagrams">
 </head>
 <body class="portfolio-home">
   <a class="skip" href="#main">跳到正文</a>
@@ -45,15 +45,11 @@
             <p class="evidence">WooCommerce 模拟店验证同款选单、状态更新及账号隔离。</p>
             <a class="card-link" href="ecommerce-agent.html">查看案例 <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="workflow" aria-label="电商客服 Agent的交互流程">
-            <h4>工作流演示</h4>
-            <ol>
-              <li><details name="service-workflow" open><summary>识别商品线索</summary><p>输入「我买的黑色运动鞋发货了吗？」。助手提取商品颜色、品类与查询意图。</p></details></li>
-              <li><details name="service-workflow"><summary>查询候选订单</summary><p>在当前账号范围内检索，出现两笔符合条件的订单时列出候选。</p></details></li>
-              <li><details name="service-workflow"><summary>确认是哪一笔</summary><p>用户说「第一个」，会话记住选中的 A102，后续追问可继续引用这笔订单。</p></details></li>
-              <li><details name="service-workflow"><summary>返回当前状态</summary><p>以模拟订单接口的返回为准，答复 A102 待发货。</p></details></li>
-            </ol>
-            <p class="workflow-note">退换货先展示确认卡，复杂诉求转人工接续。</p>
+          <div class="workflow branch-chart" data-diagram aria-label="电商客服 Agent流程图">
+            <h4>电商客服 Agent · 工作流</h4>
+            <ol class="flow-trunk"><li><button class="flow-node" type="button" aria-pressed="true" data-diagram-detail="用户可以用自然语言描述所买商品，例如「我买的黑色运动鞋发货了吗？」。"><strong>买家消息</strong><small>商品描述或订单号</small></button></li><li><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="识别查询、退换货等意图，提取商品颜色、品类和状态线索。"><strong>提取意图与线索</strong><small>DeepSeek</small></button></li><li><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="按用户诉求选择查单、售后申请或人工接续，并在当前账号范围内核验订单。"><strong>按意图分流</strong><small>业务规则</small></button></li></ol>
+            <ul class="flow-branches"><li class="flow-branch"><h5>查询订单</h5><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="在当前账号中查询符合描述的订单。若有同款多笔，先列出候选。"><strong>查找候选</strong><small>限定当前账号</small></button><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="回复「第一个」可选中订单，例如 A102。状态以模拟订单接口返回为准。"><strong>确认并答复</strong><small>沿用已确认订单</small></button></li><li class="flow-branch"><h5>退换货</h5><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="校验订单与退换货条件，收集原因和换货规格等所需信息。"><strong>核验资格</strong><small>整理申请信息</small></button><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="先展示申请确认卡，收到用户确认后才调用模拟售后接口。"><strong>核对后提交</strong><small>用户确认</small></button></li><li class="flow-branch"><h5>人工接续</h5><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="整理买家诉求和已确认的订单线索，供人工客服接续。"><strong>生成接续摘要</strong><small>保留当前诉求</small></button><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="尝试生成模拟人工工单。接口失败时保留诉求，并提示重试或联系官方客服。"><strong>生成模拟工单</strong><small>失败时可重试</small></button></li></ul>
+            <p class="diagram-detail" aria-live="polite">用户可以用自然语言描述所买商品，例如「我买的黑色运动鞋发货了吗？」。</p>
           </div>
         </article>
         <article class="feature" aria-labelledby="health-title">
@@ -65,15 +61,11 @@
             <p class="evidence">12 种预设运动，复跑 17 项自动化检查，含饮食录入、能量估算和历史备份。</p>
             <a class="card-link" href="hengji.html">查看案例 <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="workflow" aria-label="衡记的交互流程">
-            <h4>工作流演示</h4>
-            <ol>
-              <li><details name="health-workflow" open><summary>录入餐食</summary><p>从首页拍照或手动记餐，常见食物可按参考份量自动带出估算热量。</p></details></li>
-              <li><details name="health-workflow"><summary>核对再保存</summary><p>修改识别出的食物和克重，核对估算热量后保存到当天饮食。</p></details></li>
-              <li><details name="health-workflow"><summary>补齐运动消耗</summary><p>按常练项目记录运动。若活动热量未知，界面显示待补充。</p></details></li>
-              <li><details name="health-workflow"><summary>查看能量收支</summary><p>确认全天饮食记录完整，并补齐消耗所需数据后，显示估算缺口或盈余。</p></details></li>
-            </ol>
-            <p class="workflow-note">餐食、体重或消耗信息不完整时，界面提示需要补什么。</p>
+          <div class="workflow branch-chart" data-diagram aria-label="衡记流程图">
+            <h4>衡记 · 工作流</h4>
+            <ol class="flow-trunk"><li><button class="flow-node" type="button" aria-pressed="true" data-diagram-detail="从首页拍照或手动记餐，常见食物可按参考份量自动带出估算热量。"><strong>录入餐食</strong><small>拍照或手动录入</small></button></li><li><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="拍照识别只生成草稿。食物、份量与估算热量均可人工修正。"><strong>整理饮食草稿</strong><small>食物、克重、热量</small></button></li><li><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="确认草稿后保存进当日饮食，再结合日常消耗、体重和训练记录检查数据是否齐全。"><strong>核对并入账</strong><small>更新当日摄入</small></button></li></ol>
+            <ul class="flow-branches two-branches"><li class="flow-branch"><h5>记录齐全</h5><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="确认全天已记完整，并检查日常消耗和训练消耗所需数据。"><strong>确认全天饮食</strong><small>核对消耗数据</small></button><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="对比当日记录的摄入和估算消耗，汇总为当日缺口或盈余。"><strong>计算能量收支</strong><small>估算缺口或盈余</small></button></li><li class="flow-branch"><h5>信息待补充</h5><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="如果有餐食未确认、体重或活动热量缺失，界面会指出待补内容。"><strong>提示具体缺项</strong><small>饮食或活动热量</small></button><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="补齐数据后重新判断能否展示估算结果，已有饮食与运动记录继续保留。"><strong>补录后重新计算</strong><small>保留已有记录</small></button></li></ul>
+            <p class="diagram-detail" aria-live="polite">从首页拍照或手动记餐，常见食物可按参考份量自动带出估算热量。</p>
           </div>
         </article>
       </div>
@@ -87,6 +79,21 @@
         <article><h3>给不确定的结果留一个出口</h3><p>多个订单命中就追问，数据不足就提示补充，客服无法接续时保留诉求。</p></article>
         <article><h3>用实际操作验证流程</h3><p>在模拟店核对订单状态与账号隔离，在衡记回归历史数据和运动热量计算。</p></article>
       </div>
+      <div class="feedback" data-diagram>
+        <h3>产品反馈闭环</h3>
+        <div class="feedback-orbit">
+          <div class="orbit-center"><strong>反馈闭环</strong><small>验证后更新</small></div>
+          <ol class="orbit-nodes" aria-label="按顺序查看六个迭代阶段">
+            <li><button type="button" class="orbit-node" data-diagram-detail="记录试用中实际卡住的位置，例如说出同款商品时，助手无法确定是哪一笔。" aria-pressed="true"><span class="orbit-number">01</span><strong>用户试用</strong><small>收集操作反馈</small></button></li>
+            <li><button type="button" class="orbit-node" data-diagram-detail="判断问题来自商品线索提取、会话上下文、业务接口，还是界面提示。" aria-pressed="false"><span class="orbit-number">02</span><strong>定位问题</strong><small>区分模型与规则</small></button></li>
+            <li><button type="button" class="orbit-node" data-diagram-detail="把典型输入、应返回的订单及边界条件写成可复现的测试用例。" aria-pressed="false"><span class="orbit-number">03</span><strong>整理用例</strong><small>保留输入与预期</small></button></li>
+            <li><button type="button" class="orbit-node" data-diagram-detail="根据失败原因调整追问、排序、确认步骤或规则，优先保留原本有效的路径。" aria-pressed="false"><span class="orbit-number">04</span><strong>调整方案</strong><small>更新流程与交互</small></button></li>
+            <li><button type="button" class="orbit-node" data-diagram-detail="用原失败场景复测，再检查状态更新、账号隔离或历史记录等相邻功能。" aria-pressed="false"><span class="orbit-number">05</span><strong>回归验证</strong><small>检查旧功能和修复项</small></button></li>
+            <li><button type="button" class="orbit-node" data-diagram-detail="把验证过的改动纳入版本，再观察下一轮使用反馈。" aria-pressed="false"><span class="orbit-number">06</span><strong>更新版本</strong><small>复测下一轮反馈</small></button></li>
+          </ol>
+        </div>
+        <p class="diagram-detail" aria-live="polite">记录试用中实际卡住的位置，例如说出同款商品时，助手无法确定是哪一笔。</p>
+      </div>
     </section>
     <section id="live" class="folio-section" aria-labelledby="live-title">
       <div class="section-head"><h2 id="live-title">现场体验</h2><p>在网页中打开两个已上线的项目。</p></div>
@@ -99,19 +106,6 @@
         <iframe id="live-frame" title="项目现场体验" referrerpolicy="no-referrer" allow="camera; microphone"></iframe>
       </dialog>
     </section>
-    <section id="education" class="profile" aria-labelledby="education-title">
-      <div class="section-head"><h2 id="education-title">教育经历与技能掌握</h2></div>
-      <div class="profile-grid">
-        <div class="education">
-          <div><h3>大连理工大学</h3><span class="education-date">2026.09–2029.06（预计）</span><p>建筑设计 · 硕士 · 985、双一流</p></div>
-          <div><h3>河南大学</h3><span class="education-date">2021.09–2026.06</span><p>建筑学 · 本科 · 双一流</p></div>
-        </div>
-        <ul class="skills" aria-label="主要技能">
-          <li>需求梳理</li><li>Dify 工作流</li><li>Figma 原型</li><li>场景验收</li><li>Python 基础</li><li>SQL 基础</li>
-        </ul>
-      </div>
-    </section>
-
     <section id="library" class="folio-section" aria-labelledby="library-title">
       <div class="section-head"><h2 id="library-title">完整项目库</h2><p>五个项目，覆盖对话、移动端记录和内容创作。</p></div>
       <div class="library-toolbar" aria-label="项目类别" hidden>
@@ -172,6 +166,19 @@
       </div>
     </section>
 
+
+    <section id="education" class="profile" aria-labelledby="education-title">
+      <div class="section-head"><h2 id="education-title">教育经历与技能掌握</h2></div>
+      <div class="profile-grid">
+        <div class="education">
+          <div><h3>大连理工大学</h3><span class="education-date">2026.09–2029.06（预计）</span><p>建筑设计 · 硕士 · 985、双一流</p></div>
+          <div><h3>河南大学</h3><span class="education-date">2021.09–2026.06</span><p>建筑学 · 本科 · 双一流</p></div>
+        </div>
+        <ul class="skills" aria-label="主要技能">
+          <li>需求梳理</li><li>Dify 工作流</li><li>Figma 原型</li><li>场景验收</li><li>Python 基础</li><li>SQL 基础</li>
+        </ul>
+      </div>
+    </section>
   </main>
   <footer id="contact" class="career-footer">
     <div class="wrap career-grid">
@@ -187,6 +194,6 @@
       </div>
     </div>
   </footer>
-  <script src="portfolio.js" defer></script>
+  <script src="portfolio.js?v=diagrams" defer></script>
 </body>
 </html>

@@ -36,3 +36,15 @@ for (const button of document.querySelectorAll('[data-launch]')) {
   });
 }
 windowElement.addEventListener('close', () => frame.removeAttribute('src'));
+
+for (const diagram of document.querySelectorAll('[data-diagram]')) {
+  const detail = diagram.querySelector('.diagram-detail');
+  diagram.addEventListener('click', event => {
+    const node = event.target.closest('button[data-diagram-detail]');
+    if (!node) return;
+    for (const button of diagram.querySelectorAll('button[data-diagram-detail]')) {
+      button.setAttribute('aria-pressed', String(button === node));
+    }
+    detail.textContent = node.dataset.diagramDetail;
+  });
+}
