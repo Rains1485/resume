@@ -4,57 +4,77 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="赵梦卓的电商客服 Agent 项目案例，围绕多轮查单、售后确认和测试验证。">
+  <meta name="theme-color" content="#f7f5ee">
   <title>电商客服 Agent · 赵梦卓</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="canonical" href="https://rains1485.github.io/resume/ecommerce-agent.html">
+  <link rel="stylesheet" href="style.css?v=portfolio-20261212">
 </head>
-<body>
+<body class="portfolio-case">
   <a class="skip" href="#main">跳到正文</a>
-  <header class="masthead">
+  <header class="masthead sticky-header case-header">
     <div class="wrap bar">
-      <a class="brand" href="./"><span class="mark" aria-hidden="true">赵</span><span>赵梦卓</span></a>
-      <nav aria-label="页面导航"><a href="./#projects">全部项目</a><a href="./#contact">联系</a></nav>
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">赵</span><span>赵梦卓<small>AI 产品经理</small></span></a>
+      <nav aria-label="案例导航"><a href="./#library">项目库</a><a href="./#contact">联系</a></nav>
     </div>
   </header>
   <main class="case-page" id="main">
-    <p class="role">个人项目 · AI 工作流</p>
-    <h1>电商客服 Agent</h1>
-    <p class="intro-line">用 Dify 搭建客服流程，并用 WooCommerce 测试店验证多轮查单。</p>
+    <div class="case-hero">
+      <p class="role">个人项目 · 对话工作流</p>
+      <h1>电商客服 Agent</h1>
+      <p class="case-lead">买家只记得「那件黑色的」，也能找到正确订单。</p>
+      <p class="intro-line">我设计了按商品线索查询、候选确认和售后分流，用 Dify 编排对话，并接入 WooCommerce 测试店验证订单状态变化。</p>
+      <div class="actions"><a class="button primary" href="#try-agent">现场试一次查单 <span aria-hidden="true">↓</span></a><a class="button" href="#service-validation">查看验证结果</a></div>
+    </div>
+    <dl class="case-summary">
+      <div><dt>产品流程</dt><dd>查单 · 售后确认 · 人工接续</dd></div>
+      <div><dt>实现方式</dt><dd>Dify · DeepSeek · 订单接口</dd></div>
+      <div><dt>联调</dt><dd>WooCommerce 测试店 4 项场景</dd></div>
+    </dl>
+    <section class="case-section" aria-labelledby="service-design-title">
+      <h2 id="service-design-title">先确认「哪一单」</h2>
+      <p>第一版依赖订单号或固定词汇。买家只说商品名称、颜色或「上次买的那双」时，得自己去翻订单。多笔同款订单存在时，直接替买家选一笔还会带来状态误报。</p>
+      <dl class="case-checks case-designs">
+        <div><dt>从商品线索找候选</dt><dd>模型提取商品、颜色和状态。查询在当前买家账号范围内执行，并返回符合线索的订单。</dd></div>
+        <div><dt>把选择保留到下一轮</dt><dd>匹配到多笔时列出候选。用户回复「第一个」即可确认，后续追问沿用该订单，状态从订单接口读取。</dd></div>
+        <div><dt>售后动作前确认</dt><dd>核对订单、原因和规格后展示申请。用户确认后，才提交到模拟售后接口。</dd></div>
+        <div><dt>复杂问题接续给人工</dt><dd>把已获取的订单线索和用户诉求整理成摘要，供人工客服接续处理。</dd></div>
+      </dl>
+    </section>
     <section class="case-section" id="try-agent" aria-labelledby="try-agent-title">
       <h2 id="try-agent-title">现场测试</h2>
       <div class="demo-panel">
-        <p>在下方聊天框里依次发送这两句。演示使用模拟订单。</p>
-        <ol class="demo-prompts">
-          <li>我买的黑色运动鞋发货了吗？</li>
-          <li>第一个</li>
-        </ol>
-        <p>第一轮应列出两笔黑色运动鞋订单，第二轮应选中 <strong>A102</strong> 并回复「待发货」。</p>
-        <a class="button" href="https://udify.app/chat/JWC9uOgnAUEpsRsX" target="_blank" rel="noopener noreferrer">在独立聊天页打开</a>
-        <iframe class="demo-frame" src="https://udify.app/chatbot/JWC9uOgnAUEpsRsX" title="电商客服 Agent 现场测试" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        <div class="case-trial-layout">
+          <div>
+            <p>使用 Dify 公开演示和模拟订单，依次发送以下两句。</p>
+            <ol class="demo-prompts">
+              <li>我买的黑色运动鞋发货了吗？</li>
+              <li>第一个</li>
+            </ol>
+            <a class="card-link" href="https://udify.app/chat/JWC9uOgnAUEpsRsX" target="_blank" rel="noopener noreferrer">在独立聊天页打开 <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="conversation-sample">
+            <figcaption>公开演示的一次测试记录</figcaption>
+            <dl>
+              <div><dt>助手列出</dt><dd>A102 待发货、A103 已签收</dd></div>
+              <div><dt>买家回复</dt><dd>第一个</dd></div>
+              <div><dt>助手确认</dt><dd>订单 A102，黑色运动鞋目前待发货。</dd></div>
+            </dl>
+          </figure>
+        </div>
+        <details class="case-demo"><summary>在当前页展开聊天</summary><iframe class="demo-frame" src="https://udify.app/chatbot/JWC9uOgnAUEpsRsX" title="电商客服 Agent 现场测试" loading="lazy" referrerpolicy="no-referrer"></iframe></details>
       </div>
     </section>
-    <section class="case-section">
-      <h2>用户卡在哪</h2>
-      <p>买家常用「我买的黑色卫衣」来描述订单。试用原型时，只能靠指定订单号或固定词汇确认订单，接着追问也容易丢掉上下文。</p>
-    </section>
-    <section class="case-section">
-      <h2>怎么设计</h2>
-      <ol>
-        <li>先根据商品和状态缩小订单范围，多笔匹配时给出候选项。</li>
-        <li>让用户用「第一个」选中订单，并在后续对话里沿用已确认的订单。</li>
-        <li>退换货先展示申请确认卡。复杂问题整理成工单，留给人工接续。</li>
-      </ol>
-    </section>
-    <section class="case-section">
-      <h2>测试店验证</h2>
+    <section class="case-section" id="service-validation" aria-labelledby="service-validation-title">
+      <h2 id="service-validation-title">测试店联调通过 4 项检查</h2>
       <dl class="case-checks">
         <div><dt>同款订单</dt><dd>两笔黑色卫衣订单都命中，助手列出候选并等用户选择。</dd></div>
-        <div><dt>多轮确认</dt><dd>回复「第一个」，助手选中 W012 并返回「待发货」。</dd></div>
-        <div><dt>状态更新</dt><dd>在测试店将 W012 改为「已完成」后，继续追问能查到新状态。</dd></div>
+        <div><dt>多轮确认</dt><dd>回复「第一个」，助手选中对应订单并返回「待发货」。</dd></div>
+        <div><dt>状态更新</dt><dd>在测试店将选中的订单改为「已完成」后，继续追问能查到新状态。</dd></div>
         <div><dt>订单归属</dt><dd>另一个测试账号的订单未进入当前买家的查询结果。</dd></div>
       </dl>
-      <p class="case-note">测试店使用虚拟订单。WooCommerce 联调在本机执行，Dify 云端应用仍使用原模拟服务。</p>
+      <p class="case-note">WooCommerce 联调在本机用虚拟订单执行。Dify 公开演示调用独立的模拟订单服务。</p>
     </section>
-    <div class="case-footer"><a class="button" href="./#projects">返回项目</a></div>
+    <div class="case-footer"><a class="button" href="./#library">返回项目库</a><a class="card-link" href="hengji.html">阅读衡记案例 <span aria-hidden="true">↗</span></a></div>
   </main>
 </body>
 </html>

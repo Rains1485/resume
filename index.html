@@ -4,65 +4,106 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="赵梦卓的 AI 产品经理简历与作品集，包含电商客服 Agent、衡记、城市频率档案、写作资料辅助 Agent 和线稿工作台。">
-  <meta name="theme-color" content="#f6f3eb">
+  <meta name="theme-color" content="#f7f5ee">
   <title>赵梦卓 · AI 产品经理</title>
-  <link rel="stylesheet" href="style.css?v=diagrams">
+  <link rel="canonical" href="https://rains1485.github.io/resume/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="赵梦卓 · AI 产品经理作品集">
+  <meta property="og:description" content="电商客服 Agent 与衡记的产品设计、验证和现场体验。">
+  <meta property="og:url" content="https://rains1485.github.io/resume/">
+  <link rel="stylesheet" href="style.css?v=portfolio-20261212">
 </head>
 <body class="portfolio-home">
   <a class="skip" href="#main">跳到正文</a>
   <header class="masthead sticky-header">
     <div class="wrap bar">
       <a class="brand" href="#top"><span class="mark" aria-hidden="true">赵</span><span>赵梦卓<small>AI 产品经理</small></span></a>
-      <nav class="desktop-nav" aria-label="页面导航"><a href="#projects">主案例</a><a href="#live">现场体验</a><a href="#library">完整项目库</a><a href="#education">教育经历</a></nav>
+      <nav class="desktop-nav" aria-label="页面导航"><a href="#projects">主案例</a><a href="#method">反馈闭环</a><a href="#live">现场体验</a><a href="#library">项目库</a><a href="#education">教育与技能</a><a class="desktop-contact" href="#contact">联系</a></nav>
       <a class="header-resume" href="resume-zh.pdf" target="_blank" rel="noopener noreferrer">简历 PDF <span aria-hidden="true">↗</span></a>
       <button class="menu-icon" type="button" popovertarget="navigation-menu" aria-label="打开导航"><span></span><span></span></button>
     </div>
   </header>
   <div id="navigation-menu" popover role="dialog" aria-labelledby="navigation-title">
     <div class="portal-heading"><h2 id="navigation-title">导航</h2><button type="button" popovertarget="navigation-menu" popovertargetaction="hide" aria-label="关闭导航" autofocus>×</button></div>
-    <nav class="mobile-nav" aria-label="快捷导航"><a href="#projects">主案例</a><a href="#live">现场体验</a><a href="#library">完整项目库</a><a href="#education">教育经历</a><a href="#contact">联系方式</a></nav>
+    <nav class="mobile-nav" aria-label="快捷导航"><a href="#projects">主案例</a><a href="#method">反馈闭环</a><a href="#live">现场体验</a><a href="#library">完整项目库</a><a href="#education">教育与技能</a><a href="#contact">联系方式</a></nav>
   </div>
   <main id="main" class="wrap portfolio-main">
     <section id="top" class="intro portfolio-intro" aria-labelledby="headline">
-      <p class="role">求职方向 · AI 产品经理</p>
-      <h1 id="headline">把日常问题做成<br><em>可体验的 AI 产品</em></h1>
-      <p class="intro-line">你好，我是赵梦卓，大连理工大学建筑设计硕士在读，预计 2029 年毕业。我用 Dify 搭建过多轮客服工作流，也把自己的饮食与训练记录需求做成了移动端 App。</p>
-      <div class="actions">
-        <a class="button primary" href="#projects">查看主案例 <span aria-hidden="true">↓</span></a>
-        <a class="button" href="#live">现场体验</a>
-        <a class="button" href="resume-zh.pdf" download="赵梦卓-中文简历.pdf">下载中文简历</a>
+      <div class="hero-heading">
+        <p class="role">赵梦卓 · 求职方向为 AI 产品经理</p>
+        <h1 id="headline"><span>AI 产品设计</span> <em>与场景验证</em></h1>
+      </div>
+      <div class="hero-copy">
+        <p class="intro-line">大连理工大学建筑设计硕士在读，预计 2029 年毕业。我做过能多轮查单的电商客服 Agent，也把自己的饮食和训练记录需求做成了衡记。</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">查看主案例 <span aria-hidden="true">↓</span></a>
+          <a class="button" href="resume-zh.pdf" download="赵梦卓-中文简历.pdf">下载中文简历</a>
+          <button class="button overview-button" type="button" popovertarget="project-overview"><span class="overview-icon" aria-hidden="true"></span> 项目一览</button>
+        </div>
+        <div id="project-overview" popover role="dialog" aria-labelledby="overview-title">
+          <div class="portal-heading"><h2 id="overview-title">项目一览</h2><button type="button" popovertarget="project-overview" popovertargetaction="hide" aria-label="关闭项目一览" autofocus>×</button></div>
+          <nav class="mobile-nav overview-links" aria-label="五个项目的入口">
+            <a href="#service">电商客服 Agent <small>多轮查单与售后确认</small></a>
+            <a href="#health">衡记 <small>饮食、训练与能量记录</small></a>
+            <a href="#city-signal">城市频率档案 <small>城市生活偏好测评</small></a>
+            <a href="#writing-agent">写作资料辅助 Agent <small>设定整理与冲突检查</small></a>
+            <a href="#drawing-agent">线稿工作台 <small>故事分镜与生图指令</small></a>
+          </nav>
+        </div>
+      </div>
+      <div class="hero-preview" role="group" aria-label="两个项目的界面预览">
+        <a class="hero-demo hero-demo-chat" href="#service">
+          <span class="hero-demo-label">电商客服 Agent <span aria-hidden="true">↘</span></span>
+          <div class="preview-conversation">
+            <p class="preview-buyer">黑色运动鞋发货了吗？</p>
+            <p class="preview-reply">找到两笔候选订单</p>
+            <ul class="preview-orders"><li><strong>A102</strong><span>待发货</span></li><li><strong>A103</strong><span>已签收</span></li></ul>
+          </div>
+          <small>模拟订单界面示意</small>
+        </a>
+        <a class="hero-demo hero-demo-health" href="#health">
+          <span class="hero-demo-label">衡记 <span aria-hidden="true">↘</span></span>
+          <div class="preview-phone"><img src="hengji-home.png" alt="衡记首页的能量、饮食和训练模块" width="390" height="1297"></div>
+          <small>移动端界面截图</small>
+        </a>
       </div>
     </section>
     <section id="projects" class="folio-section" aria-labelledby="projects-title">
-      <div class="section-head"><h2 id="projects-title">两个主案例</h2><p>从识别用户意图，到处理不确定的数据和执行结果。</p></div>
+      <div class="section-head"><h2 id="projects-title">代表案例</h2><p>一个解决对话中找错订单的问题，一个解决日常健康记录分散的问题。</p></div>
       <div class="feature-list">
-        <article class="feature" aria-labelledby="service-title">
+        <article id="service" class="feature feature-service" aria-labelledby="service-title">
           <div class="feature-story">
             <p class="category">对话工作流</p>
             <h3 id="service-title">电商客服 Agent</h3>
             <p class="feature-lead">买家只说商品特征时，先列出符合条件的订单，再用多轮确认找到正确的一笔。</p>
-            <p>把意图与线索交给模型提取，订单状态、归属校验和售后提交由业务规则控制。</p>
-            <p class="evidence">WooCommerce 模拟店验证同款选单、状态更新及账号隔离。</p>
-            <a class="card-link" href="ecommerce-agent.html">查看案例 <span aria-hidden="true">↗</span></a>
+            <p>DeepSeek 提取意图和商品线索。Dify 编排查单、归属校验、售后确认和人工接续。</p>
+            <p class="evidence"><strong>4 项检查通过</strong><span>WooCommerce 模拟店联调</span></p>
+            <div class="feature-actions">
+              <a class="button primary" href="#try-service">试一次多轮查单</a>
+              <a class="card-link" href="ecommerce-agent.html">阅读完整案例 <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <div class="workflow branch-chart" data-diagram aria-label="电商客服 Agent流程图">
-            <h4>电商客服 Agent · 工作流</h4>
+          <div class="workflow branch-chart" data-diagram role="group" aria-label="电商客服 Agent 流程图">
+            <div class="workflow-heading"><h4>电商客服 Agent · 工作流</h4><small>选择节点查看细节</small></div>
             <ol class="flow-trunk"><li><button class="flow-node" type="button" aria-pressed="true" data-diagram-detail="用户可以用自然语言描述所买商品，例如「我买的黑色运动鞋发货了吗？」。"><strong>买家消息</strong><small>商品描述或订单号</small></button></li><li><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="识别查询、退换货等意图，提取商品颜色、品类和状态线索。"><strong>提取意图与线索</strong><small>DeepSeek</small></button></li><li><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="按用户诉求选择查单、售后申请或人工接续，并在当前账号范围内核验订单。"><strong>按意图分流</strong><small>业务规则</small></button></li></ol>
             <ul class="flow-branches"><li class="flow-branch"><h5>查询订单</h5><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="在当前账号中查询符合描述的订单。若有同款多笔，先列出候选。"><strong>查找候选</strong><small>限定当前账号</small></button><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="回复「第一个」可选中订单，例如 A102。状态以模拟订单接口返回为准。"><strong>确认并答复</strong><small>沿用已确认订单</small></button></li><li class="flow-branch"><h5>退换货</h5><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="校验订单与退换货条件，收集原因和换货规格等所需信息。"><strong>核验资格</strong><small>整理申请信息</small></button><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="先展示申请确认卡，收到用户确认后才调用模拟售后接口。"><strong>核对后提交</strong><small>用户确认</small></button></li><li class="flow-branch"><h5>人工接续</h5><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="整理买家诉求和已确认的订单线索，供人工客服接续。"><strong>生成接续摘要</strong><small>保留当前诉求</small></button><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="尝试生成模拟人工工单。接口失败时保留诉求，并提示重试或联系官方客服。"><strong>生成模拟工单</strong><small>失败时可重试</small></button></li></ul>
             <p class="diagram-detail" aria-live="polite">用户可以用自然语言描述所买商品，例如「我买的黑色运动鞋发货了吗？」。</p>
           </div>
         </article>
-        <article class="feature" aria-labelledby="health-title">
+        <article id="health" class="feature feature-health" aria-labelledby="health-title">
           <div class="feature-story">
             <p class="category">移动端健康记录</p>
             <h3 id="health-title">衡记</h3>
             <p class="feature-lead">把吃了什么、练了什么和当天能量收支放在同一页面。</p>
-            <p>拍照生成可编辑草稿。用户可自定义常练运动，停用入口也保留历史。</p>
-            <p class="evidence">12 种预设运动，复跑 17 项自动化检查，含饮食录入、能量估算和历史备份。</p>
-            <a class="card-link" href="hengji.html">查看案例 <span aria-hidden="true">↗</span></a>
+            <p>拍照先生成可核对的草稿。首页按用户习惯展示运动入口，停用入口也保留历史。</p>
+            <p class="evidence"><strong>12 种预设运动</strong><span>17 项本地自动化检查覆盖记录、能量和备份</span></p>
+            <div class="feature-actions">
+              <a class="button primary" href="#try-health">试着记一餐</a>
+              <a class="card-link" href="hengji.html">阅读完整案例 <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <div class="workflow branch-chart" data-diagram aria-label="衡记流程图">
-            <h4>衡记 · 工作流</h4>
+          <div class="workflow branch-chart" data-diagram role="group" aria-label="衡记流程图">
+            <div class="workflow-heading"><h4>衡记 · 工作流</h4><small>选择节点查看细节</small></div>
             <ol class="flow-trunk"><li><button class="flow-node" type="button" aria-pressed="true" data-diagram-detail="从首页拍照或手动记餐，常见食物可按参考份量自动带出估算热量。"><strong>录入餐食</strong><small>拍照或手动录入</small></button></li><li><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="拍照识别只生成草稿。食物、份量与估算热量均可人工修正。"><strong>整理饮食草稿</strong><small>食物、克重、热量</small></button></li><li><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="确认草稿后保存进当日饮食，再结合日常消耗、体重和训练记录检查数据是否齐全。"><strong>核对并入账</strong><small>更新当日摄入</small></button></li></ol>
             <ul class="flow-branches two-branches"><li class="flow-branch"><h5>记录齐全</h5><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="确认全天已记完整，并检查日常消耗和训练消耗所需数据。"><strong>确认全天饮食</strong><small>核对消耗数据</small></button><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="对比当日记录的摄入和估算消耗，汇总为当日缺口或盈余。"><strong>计算能量收支</strong><small>估算缺口或盈余</small></button></li><li class="flow-branch"><h5>信息待补充</h5><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="如果有餐食未确认、体重或活动热量缺失，界面会指出待补内容。"><strong>提示具体缺项</strong><small>饮食或活动热量</small></button><button class="flow-node" type="button" aria-pressed="false" data-diagram-detail="补齐数据后重新判断能否展示估算结果，已有饮食与运动记录继续保留。"><strong>补录后重新计算</strong><small>保留已有记录</small></button></li></ul>
             <p class="diagram-detail" aria-live="polite">从首页拍照或手动记餐，常见食物可按参考份量自动带出估算热量。</p>
@@ -79,8 +120,9 @@
         <article><h3>给不确定的结果留一个出口</h3><p>多个订单命中就追问，数据不足就提示补充，客服无法接续时保留诉求。</p></article>
         <article><h3>用实际操作验证流程</h3><p>在模拟店核对订单状态与账号隔离，在衡记回归历史数据和运动热量计算。</p></article>
       </div>
-      <div class="feedback" data-diagram>
-        <h3>产品反馈闭环</h3>
+      <div class="feedback" data-diagram role="group" aria-labelledby="feedback-title">
+        <h3 id="feedback-title">产品反馈闭环</h3>
+        <p class="feedback-intro">从用户说出「黑色运动鞋」却查不到正确订单开始，点节点看问题怎么进入下一轮改动。</p>
         <div class="feedback-orbit">
           <div class="orbit-center"><strong>反馈闭环</strong><small>验证后更新</small></div>
           <ol class="orbit-nodes" aria-label="按顺序查看六个迭代阶段">
@@ -96,18 +138,40 @@
       </div>
     </section>
     <section id="live" class="folio-section" aria-labelledby="live-title">
-      <div class="section-head"><h2 id="live-title">现场体验</h2><p>在网页中打开两个已上线的项目。</p></div>
+      <div class="section-head"><h2 id="live-title">现场体验</h2><p>每个项目都提供一条可以直接试的路径。</p></div>
       <div class="live-grid">
-        <article class="live-card"><h3>电商客服 Agent</h3><p>在模拟订单中连续发送「我买的黑色运动鞋发货了吗？」和「第一个」。</p><div class="case-actions"><button type="button" class="button primary" data-launch="service" hidden>站内试用</button><a class="card-link" href="https://udify.app/chat/JWC9uOgnAUEpsRsX" target="_blank" rel="noopener noreferrer">独立打开 <span aria-hidden="true">↗</span></a></div></article>
-        <article class="live-card"><h3>衡记</h3><p>试着记录一餐，或在设置中选一项常练运动。记录保存在当前浏览器。</p><div class="case-actions"><button type="button" class="button primary" data-launch="health" hidden>站内试用</button><a class="card-link" href="https://rains1485.github.io/hengji/" target="_blank" rel="noopener noreferrer">独立打开 <span aria-hidden="true">↗</span></a></div></article>
+        <article class="live-card" id="try-service">
+          <p class="category">模拟订单</p>
+          <h3>电商客服 Agent</h3>
+          <ol class="trial-steps"><li>问「<span data-example-prompt>我买的黑色运动鞋发货了吗？</span>」</li><li>看到候选订单后，回复「<span data-example-prompt>第一个</span>」。</li></ol>
+          <p class="trial-result">观察助手能否选中第一笔并返回状态。</p>
+          <div class="case-actions"><button type="button" class="button primary" data-launch="service" hidden>开始查单</button><a class="card-link demo-external" href="https://udify.app/chat/JWC9uOgnAUEpsRsX" target="_blank" rel="noopener noreferrer">独立打开 <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="live-card" id="try-health">
+          <p class="category">移动端 App</p>
+          <h3>衡记</h3>
+          <ol class="trial-steps"><li>点「手动记录」，输入「水煮鸡蛋」。</li><li>核对参考热量，保存到当天饮食。</li></ol>
+          <p class="trial-result">观察首页摄入变化。体验记录可在饮食明细里删除。</p>
+          <div class="case-actions"><button type="button" class="button primary" data-launch="health" hidden>开始记餐</button><a class="card-link demo-external" href="https://rains1485.github.io/hengji/" target="_blank" rel="noopener noreferrer">独立打开 <span aria-hidden="true">↗</span></a></div>
+        </article>
       </div>
       <dialog id="live-window" aria-labelledby="live-window-title">
-        <div class="portal-heading"><h2 id="live-window-title"></h2><form method="dialog"><button aria-label="关闭体验窗口">×</button></form></div>
-        <iframe id="live-frame" title="项目现场体验" referrerpolicy="no-referrer" allow="camera; microphone"></iframe>
+        <div class="portal-heading"><h2 id="live-window-title"></h2><form method="dialog"><button aria-label="关闭体验窗口" autofocus>×</button></form></div>
+        <div class="live-window-guide">
+          <p id="live-instructions"></p>
+          <a class="card-link" id="live-external" target="_blank" rel="noopener noreferrer">在新标签页打开 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div id="live-prompts" class="live-prompts" role="group" aria-label="示例话术" hidden>
+          <button type="button" class="button" data-prompt-index="0">复制第一句</button>
+          <button type="button" class="button" data-prompt-index="1">复制第二句</button>
+          <span id="copy-status" role="status"></span>
+        </div>
+        <p id="live-status" class="live-status" role="status" hidden></p>
+        <iframe id="live-frame" title="项目现场体验" referrerpolicy="no-referrer"></iframe>
       </dialog>
     </section>
     <section id="library" class="folio-section" aria-labelledby="library-title">
-      <div class="section-head"><h2 id="library-title">完整项目库</h2><p>五个项目，覆盖对话、移动端记录和内容创作。</p></div>
+      <div class="section-head"><h2 id="library-title">完整项目库</h2><p>五个项目均有案例或体验入口。</p></div>
       <div class="library-toolbar" aria-label="项目类别" hidden>
         <button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="agent" aria-pressed="false">Agent 与创作工具</button><button type="button" data-filter="experience" aria-pressed="false">移动端与互动产品</button>
         <span id="library-count" aria-live="polite">5 个项目</span>
@@ -134,7 +198,7 @@
           </div>
         </article>
         <article id="city-signal" class="library-card" data-group="experience" aria-labelledby="city-signal-title">
-          <div class="library-art art-city-signal"><div class="tile-city"><small>匹配结果示例</small><strong>光合生长者</strong><span>杭州 · 成都 · 武汉</span></div></div>
+          <div class="library-art art-city-signal"><img class="tile-city-result" src="city-result.webp" alt="城市频率档案结果示例：光合生长者" width="430" height="317" loading="lazy"></div>
           <div class="library-copy">
             <p class="category">互动测评</p>
             <h3 id="city-signal-title">城市频率档案</h3>
@@ -154,13 +218,13 @@
           </div>
         </article>
         <article id="drawing-agent" class="library-card" data-group="agent" aria-labelledby="drawing-agent-title">
-          <div class="library-art art-drawing-agent"><img class="tile-comic" src="drawing-sample.png" alt="原创漫画《最后一盏灯》的黑白线稿分镜" loading="lazy"></div>
+          <div class="library-art art-drawing-agent"><img class="tile-comic" src="drawing-sample.png" alt="原创漫画《最后一盏灯》的黑白线稿分镜" width="418" height="627" loading="lazy"></div>
           <div class="library-copy">
             <p class="category">漫画创作</p>
             <h3 id="drawing-agent-title">线稿工作台</h3>
             <p>用故事想法生成分镜、逐格生图指令和发布文案。</p>
-            <p class="library-evidence"><strong>6 格分镜</strong><span>已有成图样例，在线体验生成分镜文本</span></p>
-            <a class="card-link" href="https://udify.app/chat/ycGkRLl7GDFBiyAA" target="_blank" rel="noopener noreferrer">体验分镜生成 <span aria-hidden="true">↗</span></a>
+            <p class="library-evidence"><strong>6 格分镜</strong><span>已有成图样例，工作台负责分镜与生图指令</span></p>
+            <div class="case-actions"><a class="card-link" href="https://udify.app/chat/ycGkRLl7GDFBiyAA" target="_blank" rel="noopener noreferrer">打开分镜工作台 <span aria-hidden="true">↗</span></a><a class="card-link" href="drawing-sample.png" target="_blank" rel="noopener noreferrer">查看成图样例 <span aria-hidden="true">↗</span></a></div>
           </div>
         </article>
       </div>
@@ -174,9 +238,11 @@
           <div><h3>大连理工大学</h3><span class="education-date">2026.09–2029.06（预计）</span><p>建筑设计 · 硕士 · 985、双一流</p></div>
           <div><h3>河南大学</h3><span class="education-date">2021.09–2026.06</span><p>建筑学 · 本科 · 双一流</p></div>
         </div>
-        <ul class="skills" aria-label="主要技能">
-          <li>需求梳理</li><li>Dify 工作流</li><li>Figma 原型</li><li>场景验收</li><li>Python 基础</li><li>SQL 基础</li>
-        </ul>
+        <dl class="skills skills-evidence" aria-label="主要技能">
+          <div><dt>需求与交互</dt><dd>需求梳理、Figma 原型、场景验收</dd></div>
+          <div><dt>AI 应用</dt><dd>Dify 工作流、DeepSeek 接入、多轮对话设计</dd></div>
+          <div><dt>数据基础</dt><dd>Python 基础、SQL 基础</dd></div>
+        </dl>
       </div>
     </section>
   </main>
@@ -194,6 +260,6 @@
       </div>
     </div>
   </footer>
-  <script src="portfolio.js?v=diagrams" defer></script>
+  <script src="portfolio.js?v=portfolio-20261212" defer></script>
 </body>
 </html>
