@@ -120,12 +120,82 @@ promptControls.addEventListener('click', async event => {
 
 for (const diagram of document.querySelectorAll('[data-diagram]')) {
   const detail = diagram.querySelector('.diagram-detail');
+  const nodes = [...diagram.querySelectorAll('button[data-diagram-detail]')];
+  function selectNode(node) {
+    for (const button of nodes) button.setAttribute('aria-pressed', String(button === node));
+    detail.textContent = node.dataset.diagramDetail;
+  }
   diagram.addEventListener('click', event => {
     const node = event.target.closest('button[data-diagram-detail]');
-    if (!node) return;
-    for (const button of diagram.querySelectorAll('button[data-diagram-detail]')) {
-      button.setAttribute('aria-pressed', String(button === node));
+    if (node) selectNode(node);
+  });
+
+  const canvas = diagram.querySelector('.flow-canvas');
+  if (!canvas) continue;
+
+  const viewport = canvas.parentElement;
+  const routes = diagram.querySelector('.flow-routes');
+  const byStep = new Map(nodes.map(node => [node.dataset.step, node]));
+  const svgNamespace = 'http://www.w3.org/2000/svg';
+  const wires = document.createElementNS(svgNamespace, 'svg');
+  wires.setAttribute('class', 'flow-wires');
+  wires.setAttribute('aria-hidden', 'true');
+  canvas.prepend(wires);
+  const edges = nodes.filter(node => node.dataset.from).map(to => {
+    const path = document.createElementNS(svgNamespace, 'path');
+    path.setAttribute('class', 'flow-wire');
+    wires.append(path);
+    return {from: byStep.get(to.dataset.from), to, path};
+  });
+
+  function positionWires() {
+    const bounds = canvas.getBoundingClientRect();
+    viewport.toggleAttribute('data-scrollable', viewport.scrollWidth > viewport.clientWidth);
+    for (const {from, to, path} of edges) {
+      const start = from.getBoundingClientRect();
+      const end = to.getBoundingClientRect();
+      const x1 = start.right - bounds.left;
+      const x2 = end.left - bounds.left;
+      const y1 = start.top + start.height / 2 - bounds.top;
+      const y2 = end.top + end.height / 2 - bounds.top;
+      const middle = (x1 + x2) / 2;
+      path.setAttribute('d', `M ${x1} ${y1} C ${middle} ${y1}, ${middle} ${y2}, ${x2} ${y2}`);
     }
-    detail.textContent = node.dataset.diagramDetail;
+  }
+  const resizeObserver = new ResizeObserver(positionWires);
+  resizeObserver.observe(canvas);
+  resizeObserver.observe(viewport);
+  for (const node of nodes) resizeObserver.observe(node);
+
+  let dragStart;
+  canvas.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('button') || !viewport.hasAttribute('data-scrollable')) return;
+    event.preventDefault();
+    dragStart = {x: event.clientX, scroll: viewport.scrollLeft};
+    viewport.classList.add('is-panning');
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove', event => {
+    if (dragStart) viewport.scrollLeft = dragStart.scroll + dragStart.x - event.clientX;
+  });
+  canvas.addEventListener('lostpointercapture', () => {
+    dragStart = undefined;
+    viewport.classList.remove('is-panning');
+  });
+
+  routes.hidden = false;
+  routes.addEventListener('click', event => {
+    const button = event.target.closest('button[data-route]');
+    if (!button) return;
+    const destination = byStep.get(button.dataset.route);
+    const activeSteps = new Set();
+    for (let node = destination; node; node = byStep.get(node.dataset.from)) activeSteps.add(node);
+    for (const choice of routes.querySelectorAll('button')) {
+      choice.setAttribute('aria-pressed', String(choice === button));
+    }
+    for (const node of nodes) node.classList.toggle('is-route', activeSteps.has(node));
+    for (const {to, path} of edges) path.classList.toggle('is-route', activeSteps.has(to));
+    selectNode(destination ?? nodes[0]);
+    viewport.scrollLeft = destination ? viewport.scrollWidth - viewport.clientWidth : 0;
   });
 }
