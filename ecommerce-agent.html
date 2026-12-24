@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="赵梦卓的电商客服 Agent 项目案例，围绕多轮查单、售后确认和测试验证。">
+  <meta name="description" content="赵梦卓的栖间 · 服饰客服 Agent 项目案例，围绕多轮查单、售后确认和测试验证。">
   <meta name="theme-color" content="#f7f5ee">
-  <title>电商客服 Agent · 赵梦卓</title>
+  <title>栖间 · 服饰客服 Agent · 赵梦卓</title>
   <link rel="canonical" href="https://rains1485.github.io/resume/ecommerce-agent.html">
   <link rel="stylesheet" href="style.css?v=portfolio-20261212">
 </head>
@@ -19,18 +19,20 @@
   </header>
   <main class="case-page" id="main">
     <div class="case-hero">
-      <p class="role">个人项目 · 对话工作流</p>
-      <h1>电商客服 Agent</h1>
-      <p class="case-lead">买家只记得「那件黑色的」，也能找到正确订单。</p>
-      <p class="intro-line">我设计了按商品线索查询、候选确认和售后分流，用 Dify 编排对话，并接入 WooCommerce 测试店验证订单状态变化。</p>
-      <div class="actions"><a class="button primary" href="#try-agent">现场试一次查单 <span aria-hidden="true">↓</span></a><a class="button" href="#service-validation">查看验证结果</a></div>
-    </div>
-    <dl class="case-summary">
-      <div><dt>产品流程</dt><dd>查单 · 售后确认 · 人工接续</dd></div>
-      <div><dt>实现方式</dt><dd>Dify · DeepSeek · 订单接口</dd></div>
-      <div><dt>联调</dt><dd>WooCommerce 测试店 4 项场景</dd></div>
-    </dl>
-    <section class="case-section" aria-labelledby="service-design-title">
+      <p class="role">个人项目 · AI 客服与商家运营</p>
+<h1>栖间 · 服饰客服 Agent</h1>
+<p class="case-lead">让买家从一句「那件卫衣太小了」开始换货。</p>
+<p class="intro-line">买家只需描述商品，客服负责查单、追问和整理申请。商家在后台设定可自动处理的范围，接手例外情况时能看到此前的对话。</p>
+<div class="actions"><a class="button primary" href="#try-agent">体验早期查单版 ↓</a><a class="button" href="#merchant">查看商家方案</a></div></div>
+<dl class="case-summary"><div><dt>商品库</dt><dd>16 个品类，245 个款式</dd></div><div><dt>独立版本</dt><dd>FastAPI、DeepSeek、SQLite</dd></div><div><dt>业务边界</dt><dd>本地演示，模拟订单与售后</dd></div></dl>
+<section class="case-section" id="merchant"><h2>哪些咨询可以省去一次人工接待？</h2>
+<p>商家每天需要回答重复的商品和售后问题。我把可复用的规则交给商家维护，让 AI 负责理解自然语言，让订单接口决定交易状态。</p>
+<dl class="case-checks case-designs">
+<div><dt>售前 · 先筛选在售款</dt><dd>商家从 444 个款色中批量上下架。顾客说「推荐一件卫衣」，再补充「黑色的，200 以内」，客服沿用上一轮品类，排除下架和无货款。换一批时优先更换款式。</dd></div>
+<div><dt>售后 · 确认后才提交</dt><dd>按签收时间、退换货窗口和商家开关核验条件，补齐原因和换货尺码。用户确认后生成申请，同笔订单只允许一笔进行中的售后。</dd></div>
+<div><dt>人工 · 接手时保留上下文</dt><dd>商家可以让指定原因的退货自动进入待寄回状态。其他申请进入审核队列。转人工时暂停机器人，商家查看历史并回复后可以交回 AI。</dd></div>
+<div><dt>运营 · 找到反复出现的问题</dt><dd>工作台汇总高频问法、等待人工的会话和待审申请。商家可把重复问题写入知识库。只看未转人工的会话会把中途退出也算进去，因此需结合后续追问判断解决情况。</dd></div></dl></section>
+<section class="case-section" aria-labelledby="service-design-title">
       <h2 id="service-design-title">先确认「哪一单」</h2>
       <p>第一版依赖订单号或固定词汇。买家只说商品名称、颜色或「上次买的那双」时，得自己去翻订单。多笔同款订单存在时，直接替买家选一笔还会带来状态误报。</p>
       <dl class="case-checks case-designs">
@@ -41,11 +43,11 @@
       </dl>
     </section>
     <section class="case-section" id="try-agent" aria-labelledby="try-agent-title">
-      <h2 id="try-agent-title">现场测试</h2>
+      <h2 id="try-agent-title">早期版本体验 · 模拟查单</h2>
       <div class="demo-panel">
         <div class="case-trial-layout">
           <div>
-            <p>使用 Dify 公开演示和模拟订单，依次发送以下两句。</p>
+            <p>新版商家工作台在本机运行。这里使用早期 Dify 公开演示和模拟订单，依次发送以下两句。</p>
             <ol class="demo-prompts">
               <li>我买的黑色运动鞋发货了吗？</li>
               <li>第一个</li>
@@ -61,7 +63,7 @@
             </dl>
           </figure>
         </div>
-        <details class="case-demo"><summary>在当前页展开聊天</summary><iframe class="demo-frame" src="https://udify.app/chatbot/JWC9uOgnAUEpsRsX" title="电商客服 Agent 现场测试" loading="lazy" referrerpolicy="no-referrer"></iframe></details>
+        <details class="case-demo"><summary>在当前页展开聊天</summary><iframe class="demo-frame" src="https://udify.app/chatbot/JWC9uOgnAUEpsRsX" title="栖间 · 服饰客服 Agent 现场测试" loading="lazy" referrerpolicy="no-referrer"></iframe></details>
       </div>
     </section>
     <section class="case-section" id="service-validation" aria-labelledby="service-validation-title">

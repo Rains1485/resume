@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="赵梦卓的择物 AI 项目案例，购物决策与检索优化。">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>择物 AI · 赵梦卓</title>
+  <link rel="canonical" href="https://rains1485.github.io/resume/ecommerce-agent.html">
+  <link rel="stylesheet" href="style.css?v=portfolio-20261212">
+</head>
+<body class="portfolio-case">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead sticky-header case-header">
+    <div class="wrap bar">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">赵</span><span>赵梦卓<small>AI 产品经理</small></span></a>
+      <nav aria-label="案例导航"><a href="./#library">项目库</a><a href="./#contact">联系</a></nav>
+    </div>
+  </header>
+  <main class="case-page" id="main">
+    <div class="case-hero">
+      <p class="role">个人项目 · AI 购物决策</p><h1>择物 AI</h1>
+<p class="case-lead">「预算 6000 元，想玩游戏，还要每天背去上课。」</p>
+<p class="intro-line">买家说得清用途，未必知道该用哪些参数筛选。我基于获授权的 xzxg-shop 做二次开发，把预算、用途和品牌偏好接入导购流程，让买家在对话中核对商品，再选规格加购。</p>
+<div class="actions"><a class="button primary" href="#walk">走一遍选购流程 ↓</a><a class="button" href="#quality">看检索取舍</a></div></div>
+<dl class="case-summary"><div><dt>个人改造</dt><dd>偏好记忆、检索、埋点和运营后台</dd></div><div><dt>模型与检索</dt><dd>DeepSeek、MySQL、规则排序</dd></div><div><dt>交付范围</dt><dd>本地网页版、安卓调试包</dd></div></dl>
+<section class="case-section" id="walk"><h2>从一句需求到一张商品卡</h2>
+<dl class="case-checks case-designs">
+<div><dt>理解需求</dt><dd>先区分选品、订单和购物车操作。导购读取账号主动保存的预算、品牌和用途。如果用户说「这次可以加到 7000」，本轮预算优先。</dd></div>
+<div><dt>核对推荐</dt><dd>从商品库召回候选，过滤用户明确排除的条件，再按相关性排序。用户可以打开商品卡查看价格和规格，或直接加购。</dd></div>
+<div><dt>观察流失</dt><dd>服务端记录导购发起、导购完成、浏览详情、加购和提交订单。详情页可以跳过，因此将浏览作为独立指标，按账号和事件顺序统计其余四步。</dd></div>
+<div><dt>控制重复查询</dt><dd>知识检索候选缓存 60 秒，写入文档后清空缓存。推荐时重新检查商品信息，避免直接复用旧回答。</dd></div></dl></section>
+<section class="case-section" id="quality"><h2>为什么只在搜不到时补查一次？</h2><p>30 条固定查询中，4 条带否定描述的美妆需求没有召回候选。比如「不要刺激的化妆水」，需要先找到对应品类，再检查商品是否满足要求。</p>
+<p>原查询为空且品牌、类目明确时，按这两个字段补查一次，保留原始约束和相关性校验。这样其余查询可以沿用原路径。商品命中只能说明找到了目标商品，成分适用性仍需证据。</p>
+<dl class="case-checks"><div><dt>前十命中率</dt><dd>86.7% → 100%（26/30 → 30/30）</dd></div><div><dt>检索接口 P95 耗时</dt><dd>15 ms → 21 ms</dd></div></dl><p class="case-note">数据来自同批本地样本，价格与下单流程使用演示环境。</p></section>
+<div class="case-footer"><a class="button" href="./#library">返回项目库</a><a class="card-link" href="ecommerce-agent.html">阅读栖间客服案例 ↗</a></div></main></body></html>

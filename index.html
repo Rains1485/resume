@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="赵梦卓的 AI 产品经理简历与作品集，包含电商客服 Agent、衡记、城市频率档案、写作资料辅助 Agent 和线稿工作台。">
+  <meta name="description" content="赵梦卓的 AI 产品经理作品集，收录栖间服饰客服、择物 AI、衡记与城市频率档案。">
   <meta name="theme-color" content="#f7f5ee">
   <title>赵梦卓 · AI 产品经理</title>
   <link rel="canonical" href="https://rains1485.github.io/resume/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="赵梦卓 · AI 产品经理作品集">
-  <meta property="og:description" content="电商客服 Agent 与衡记的产品设计、验证和现场体验。">
+  <meta property="og:description" content="从售前选款到售后接待，了解我如何设计 AI 导购与商家客服工具。">
   <meta property="og:url" content="https://rains1485.github.io/resume/">
   <link rel="stylesheet" href="style.css?v=workflow-20261212">
 </head>
@@ -34,7 +34,7 @@
         <h1 id="headline">把复杂业务，<br><em>做成可上线、可评估的 AI 产品</em></h1>
       </div>
       <div class="hero-copy">
-        <p class="intro-line">我是赵梦卓，大连理工大学建筑设计硕士在读，预计 2029 年毕业。我关注 AI 产品从需求拆解、流程设计到上线验证的过程。我的代表项目是支持多轮查单和售后确认的电商客服 Agent，以及整合饮食、训练和能量记录的衡记。</p>
+        <p class="intro-line">我是赵梦卓，大连理工大学建筑设计硕士在读，预计 2029 年毕业。我关注 AI 如何帮助用户做决定，也关注哪些操作需要人来确认。我做了面向服饰商家的栖间客服、帮买家比较商品的择物 AI，以及记录饮食与训练的衡记。</p>
         <div class="actions hero-actions">
           <a class="button primary" href="#projects">查看主案例 <span aria-hidden="true">↓</span></a>
           <a class="button" href="resume-zh.pdf?v=20261212-new" download="赵梦卓-AI产品经理.pdf">下载中文简历 <span aria-hidden="true">↗</span></a>
@@ -42,12 +42,13 @@
         </div>
         <div id="project-overview" popover role="dialog" aria-labelledby="overview-title">
           <div class="portal-heading"><h2 id="overview-title">项目一览</h2><button type="button" popovertarget="project-overview" popovertargetaction="hide" aria-label="关闭项目一览" autofocus>×</button></div>
-          <nav class="mobile-nav overview-links" aria-label="五个项目的入口">
-            <a href="#service">电商客服 Agent <small>多轮查单与售后确认</small></a>
+          <nav class="mobile-nav overview-links" aria-label="四个项目的入口">
+            <a href="#service">栖间 · 服饰客服 Agent <small>选款、查单与售后分流</small></a>
+            <a href="#zewu">择物 AI <small>购物决策与商品检索</small></a>
             <a href="#health">衡记 <small>饮食、训练与能量记录</small></a>
             <a href="#city-signal">城市频率档案 <small>城市生活偏好测评</small></a>
-            <a href="#writing-agent">写作资料辅助 Agent <small>设定整理与冲突检查</small></a>
-            <a href="#drawing-agent">线稿工作台 <small>故事分镜与生图指令</small></a>
+
+
           </nav>
         </div>
       </div>
@@ -57,20 +58,20 @@
       <div class="feature-list">
         <article id="service" class="feature feature-service" aria-labelledby="service-title">
           <div class="feature-story">
-            <p class="category">对话工作流</p>
-            <h3 id="service-title">电商客服 Agent</h3>
-            <p class="feature-lead">买家只说商品特征时，先列出符合条件的订单，再用多轮确认找到正确的一笔。</p>
-            <p>DeepSeek 提取意图和商品线索。Dify 编排查单、归属校验、售后确认和人工接续。</p>
-            <p class="evidence"><strong>4 项检查通过</strong><span>WooCommerce 模拟店联调</span></p>
+            <p class="category">商家服务 · 对话式客服</p>
+            <h3 id="service-title">栖间 · 服饰客服 Agent</h3>
+            <p class="feature-lead">买家说「想换大一码」，客服先确认是哪一单，再核对换货资格和目标尺码。</p>
+            <p>商家控制推荐范围和退换货规则。客服自动收集信息，遇到争议或用户要求时转人工，保留对话供商家接手。</p>
+            <p class="evidence"><strong>245 个款式 · 444 个款色</strong><span>16 个品类的本地演示商品库</span></p>
             <div class="feature-actions">
               <a class="button primary" href="#try-service">试一次多轮查单</a>
               <a class="card-link" href="ecommerce-agent.html">阅读完整案例 <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="workflow branch-chart" data-diagram role="group" aria-label="电商客服 Agent流程图">
-            <div class="workflow-heading"><h4>电商客服 Agent · 工作流</h4></div>
+          <div class="workflow branch-chart" data-diagram role="group" aria-label="栖间 · 售后流程图">
+            <div class="workflow-heading"><h4>栖间 · 查单与售后工作流</h4></div>
             <div class="flow-routes" role="group" aria-label="查看分支路线" hidden><button type="button" data-route="all" aria-pressed="true">完整路线</button><button type="button" data-route="answer" aria-pressed="false">查询订单</button><button type="button" data-route="submit" aria-pressed="false">退换货</button><button type="button" data-route="ticket" aria-pressed="false">人工接续</button></div>
-            <div class="flow-viewport" tabindex="0" role="region" aria-label="电商客服 Agent工作流画布，可横向滚动">
+            <div class="flow-viewport" tabindex="0" role="region" aria-label="栖间 · 售后工作流画布，可横向滚动">
               <div class="flow-canvas">
               <ol class="flow-steps" role="list">
                 <li style="--column:1;--row:2"><button class="flow-node" type="button" data-step="input" data-kind="input" aria-pressed="true" data-diagram-detail="用户可以用自然语言描述所买商品，例如「我买的黑色运动鞋发货了吗？」。"><span class="flow-type"><i aria-hidden="true"></i>起点</span><strong>买家消息</strong><small>商品描述或订单号</small></button></li>
@@ -153,8 +154,8 @@
       <div class="section-head"><h2 id="live-title">现场体验</h2><p>每个项目都提供一条可以直接试的路径。</p></div>
       <div class="live-grid">
         <article class="live-card" id="try-service">
-          <p class="category">模拟订单</p>
-          <h3>电商客服 Agent</h3>
+          <p class="category">早期 Dify 版 · 模拟查单</p>
+          <h3>栖间 · 服饰客服 Agent</h3>
           <ol class="trial-steps"><li>问「<span data-example-prompt>我买的黑色运动鞋发货了吗？</span>」</li><li>看到候选订单后，回复「<span data-example-prompt>第一个</span>」。</li></ol>
           <p class="trial-result">观察助手能否选中第一笔并返回状态。</p>
           <div class="case-actions"><button type="button" class="button primary" data-launch="service" hidden>开始查单</button><a class="card-link demo-external" href="https://udify.app/chat/JWC9uOgnAUEpsRsX" target="_blank" rel="noopener noreferrer">独立打开 <span aria-hidden="true">↗</span></a></div>
@@ -183,20 +184,30 @@
       </dialog>
     </section>
     <section id="library" class="folio-section" aria-labelledby="library-title">
-      <div class="section-head"><h2 id="library-title">完整项目库</h2><p>五个项目均有案例或体验入口。</p></div>
+      <div class="section-head"><h2 id="library-title">完整项目库</h2><p>两个电商 Agent、一个健康记录应用和一份城市偏好测评。</p></div>
       <div class="library-toolbar" aria-label="项目类别" hidden>
-        <button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="agent" aria-pressed="false">Agent 与创作工具</button><button type="button" data-filter="experience" aria-pressed="false">移动端与互动产品</button>
-        <span id="library-count" aria-live="polite">5 个项目</span>
+        <button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="agent" aria-pressed="false">电商 Agent</button><button type="button" data-filter="experience" aria-pressed="false">移动端与互动产品</button>
+        <span id="library-count" aria-live="polite">4 个项目</span>
       </div>
       <div class="library-list">
         <article id="ecommerce" class="library-card" data-group="agent" aria-labelledby="ecommerce-title">
           <div class="library-art art-ecommerce"><div class="tile-chat"><span>黑色运动鞋发货了吗？</span><strong>找到两笔可能的订单</strong><small>待发货　·　已签收</small></div></div>
           <div class="library-copy">
             <p class="category">客服工作流</p>
-            <h3 id="ecommerce-title">电商客服 Agent</h3>
+            <h3 id="ecommerce-title">栖间 · 服饰客服 Agent</h3>
             <p>支持按商品线索多轮查单、退换货确认和人工接续。</p>
-            <p class="library-evidence"><strong>4 项测试店检查通过</strong><span>WooCommerce 模拟订单联调</span></p>
-            <a class="card-link" href="ecommerce-agent.html">阅读案例 <span aria-hidden="true">↗</span></a>
+            <p>买家在对话中选款、查单和申请退换货。商家可调整在售范围、审核工单并接管对话。</p>
+            <p class="library-evidence"><strong>5 个商家模块</strong><span>运营概览、商品、售后、接待与知识库</span></p>
+          </div>
+        </article>
+        <article id="zewu" class="library-card" data-group="agent" aria-labelledby="zewu-title">
+          <div class="library-art art-ecommerce"><div class="tile-chat"><span>预算 6000 元，游戏和通勤都要兼顾。</span><strong>先筛选，再比较</strong><small>价格　·　配置　·　便携性</small></div></div>
+          <div class="library-copy">
+            <p class="category">AI 导购 · 商品检索</p>
+            <h3 id="zewu-title">择物 AI</h3>
+            <p>把预算、场景和偏好转成选品条件，在对话里核对商品、查看规格并加购。</p>
+            <p class="library-evidence"><strong>26/30 → 30/30</strong><span>同批本地查询的前十命中数</span></p>
+            <a class="card-link" href="zewu.html">阅读案例 ↗</a>
           </div>
         </article>
         <article id="hengji" class="library-card" data-group="experience" aria-labelledby="hengji-title">
@@ -219,26 +230,26 @@
             <a class="card-link" href="https://rains1485.github.io/city-signal/" target="_blank" rel="noopener noreferrer">开始测评 <span aria-hidden="true">↗</span></a>
           </div>
         </article>
-        <article id="writing-agent" class="library-card" data-group="agent" aria-labelledby="writing-agent-title">
-          <div class="library-art art-writing-agent"><div class="tile-doc"><strong>《潮汐档案馆》</strong><span>航道关闭时间</span><p><b>23:40</b> 作者设定</p><p><b>23:55</b> 第一章草稿</p></div></div>
-          <div class="library-copy">
-            <p class="category">写作工作流</p>
-            <h3 id="writing-agent-title">写作资料辅助 Agent</h3>
-            <p>从原创设定和已有草稿提取可追溯的设定卡，找出冲突。</p>
-            <p class="library-evidence"><strong>23:40 还是 23:55？</strong><span>对照两份原文，修正航道关闭时间，导出设定包。</span></p>
-            <div class="case-actions"><a class="card-link" href="writing.html" target="_blank" rel="noopener noreferrer">打开写作工作台 ↗</a><a class="card-link" href="writing.html#workflow" target="_blank" rel="noopener noreferrer">查看 Dify 工作流 ↗</a></div>
-          </div>
-        </article>
-        <article id="drawing-agent" class="library-card" data-group="agent" aria-labelledby="drawing-agent-title">
-          <div class="library-art art-drawing-agent"><img class="tile-comic" src="drawing-sample.png" alt="原创漫画《最后一盏灯》的黑白线稿分镜" width="418" height="627" loading="lazy"></div>
-          <div class="library-copy">
-            <p class="category">漫画创作</p>
-            <h3 id="drawing-agent-title">线稿工作台</h3>
-            <p>用故事想法生成分镜、逐格生图指令和发布文案。</p>
-            <p class="library-evidence"><strong>《最后一盏灯》</strong><span>编辑六格线稿的动作与对白，预览和导出图文。</span></p>
-            <div class="case-actions"><a class="card-link" href="drawing.html" target="_blank" rel="noopener noreferrer">打开分镜画板 ↗</a><a class="card-link" href="drawing.html#workflow" target="_blank" rel="noopener noreferrer">查看 Dify 工作流 ↗</a><a class="card-link" href="drawing-sample.png" target="_blank" rel="noopener noreferrer">查看成图 ↗</a></div>
-          </div>
-        </article>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       </div>
     </section>
 
