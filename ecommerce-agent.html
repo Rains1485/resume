@@ -3,80 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="赵梦卓的栖间 · 服饰客服 Agent 项目案例，围绕多轮查单、售后确认和测试验证。">
-  <meta name="theme-color" content="#f7f5ee">
-  <title>栖间 · 服饰客服 Agent · 赵梦卓</title>
+  <meta name="description" content="在对话里挑衣、查单、换码。切换到商家工作台，就能看到同一笔售后申请。">
+  <meta name="theme-color" content="#fffcf5">
+  <title>栖间 · 服饰客服 · 赵梦卓</title>
   <link rel="canonical" href="https://rains1485.github.io/resume/ecommerce-agent.html">
-  <link rel="stylesheet" href="style.css?v=portfolio-20261212">
+  <link rel="stylesheet" href="style.css?v=studio-1">
 </head>
 <body class="portfolio-case">
   <a class="skip" href="#main">跳到正文</a>
   <header class="masthead sticky-header case-header">
     <div class="wrap bar">
       <a class="brand" href="./"><span class="mark" aria-hidden="true">赵</span><span>赵梦卓<small>AI 产品经理</small></span></a>
-      <nav aria-label="案例导航"><a href="./#library">项目库</a><a href="./#contact">联系</a></nav>
+      <nav aria-label="案例导航"><a href="./#projects">项目库</a><a href="./#contact">联系</a></nav>
     </div>
   </header>
   <main class="case-page" id="main">
-    <div class="case-hero">
-      <p class="role">个人项目 · AI 客服与商家运营</p>
-<h1>栖间 · 服饰客服 Agent</h1>
-<p class="case-lead">让买家从一句「那件卫衣太小了」开始换货。</p>
-<p class="intro-line">买家只需描述商品，客服负责查单、追问和整理申请。商家在后台设定可自动处理的范围，接手例外情况时能看到此前的对话。</p>
-<div class="actions"><a class="button primary" href="#try-agent">体验早期查单版 ↓</a><a class="button" href="#merchant">查看商家方案</a></div></div>
-<dl class="case-summary"><div><dt>商品库</dt><dd>16 个品类，245 个款式</dd></div><div><dt>独立版本</dt><dd>FastAPI、DeepSeek、SQLite</dd></div><div><dt>业务边界</dt><dd>本地演示，模拟订单与售后</dd></div></dl>
-<section class="case-section" id="merchant"><h2>哪些咨询可以省去一次人工接待？</h2>
-<p>商家每天需要回答重复的商品和售后问题。我把可复用的规则交给商家维护，让 AI 负责理解自然语言，让订单接口决定交易状态。</p>
-<dl class="case-checks case-designs">
-<div><dt>售前 · 先筛选在售款</dt><dd>商家从 444 个款色中批量上下架。顾客说「推荐一件卫衣」，再补充「黑色的，200 以内」，客服沿用上一轮品类，排除下架和无货款。换一批时优先更换款式。</dd></div>
-<div><dt>售后 · 确认后才提交</dt><dd>按签收时间、退换货窗口和商家开关核验条件，补齐原因和换货尺码。用户确认后生成申请，同笔订单只允许一笔进行中的售后。</dd></div>
-<div><dt>人工 · 接手时保留上下文</dt><dd>商家可以让指定原因的退货自动进入待寄回状态。其他申请进入审核队列。转人工时暂停机器人，商家查看历史并回复后可以交回 AI。</dd></div>
-<div><dt>运营 · 找到反复出现的问题</dt><dd>工作台汇总高频问法、等待人工的会话和待审申请。商家可把重复问题写入知识库。只看未转人工的会话会把中途退出也算进去，因此需结合后续追问判断解决情况。</dd></div></dl></section>
-<section class="case-section" aria-labelledby="service-design-title">
-      <h2 id="service-design-title">先确认「哪一单」</h2>
-      <p>第一版依赖订单号或固定词汇。买家只说商品名称、颜色或「上次买的那双」时，得自己去翻订单。多笔同款订单存在时，直接替买家选一笔还会带来状态误报。</p>
-      <dl class="case-checks case-designs">
-        <div><dt>从商品线索找候选</dt><dd>模型提取商品、颜色和状态。查询在当前买家账号范围内执行，并返回符合线索的订单。</dd></div>
-        <div><dt>把选择保留到下一轮</dt><dd>匹配到多笔时列出候选。用户回复「第一个」即可确认，后续追问沿用该订单，状态从订单接口读取。</dd></div>
-        <div><dt>售后动作前确认</dt><dd>核对订单、原因和规格后展示申请。用户确认后，才提交到模拟售后接口。</dd></div>
-        <div><dt>复杂问题接续给人工</dt><dd>把已获取的订单线索和用户诉求整理成摘要，供人工客服接续处理。</dd></div>
-      </dl>
-    </section>
-    <section class="case-section" id="try-agent" aria-labelledby="try-agent-title">
-      <h2 id="try-agent-title">早期版本体验 · 模拟查单</h2>
-      <div class="demo-panel">
-        <div class="case-trial-layout">
-          <div>
-            <p>新版商家工作台在本机运行。这里使用早期 Dify 公开演示和模拟订单，依次发送以下两句。</p>
-            <ol class="demo-prompts">
-              <li>我买的黑色运动鞋发货了吗？</li>
-              <li>第一个</li>
-            </ol>
-            <a class="card-link" href="https://udify.app/chat/JWC9uOgnAUEpsRsX" target="_blank" rel="noopener noreferrer">在独立聊天页打开 <span aria-hidden="true">↗</span></a>
-          </div>
-          <figure class="conversation-sample">
-            <figcaption>公开演示的一次测试记录</figcaption>
-            <dl>
-              <div><dt>助手列出</dt><dd>A102 待发货、A103 已签收</dd></div>
-              <div><dt>买家回复</dt><dd>第一个</dd></div>
-              <div><dt>助手确认</dt><dd>订单 A102，黑色运动鞋目前待发货。</dd></div>
-            </dl>
-          </figure>
-        </div>
-        <details class="case-demo"><summary>在当前页展开聊天</summary><iframe class="demo-frame" src="https://udify.app/chatbot/JWC9uOgnAUEpsRsX" title="栖间 · 服饰客服 Agent 现场测试" loading="lazy" referrerpolicy="no-referrer"></iframe></details>
+    <section class="visual-intro">
+      <div>
+        <p class="role">产品案例</p>
+        <h1>栖间 · 服饰客服</h1>
+        <p>在对话里挑衣、查单、换码。切换到商家工作台，就能看到同一笔售后申请。</p>
+        <div class="actions"><a class="button primary" href="support.html">进入客服 ↗</a></div>
       </div>
+      <a href="support.html" aria-label="进入客服"><img width="1120" height="747" src="images/qijian.webp" alt=""></a>
     </section>
-    <section class="case-section" id="service-validation" aria-labelledby="service-validation-title">
-      <h2 id="service-validation-title">测试店联调通过 4 项检查</h2>
-      <dl class="case-checks">
-        <div><dt>同款订单</dt><dd>两笔黑色卫衣订单都命中，助手列出候选并等用户选择。</dd></div>
-        <div><dt>多轮确认</dt><dd>回复「第一个」，助手选中对应订单并返回「待发货」。</dd></div>
-        <div><dt>状态更新</dt><dd>在测试店将选中的订单改为「已完成」后，继续追问能查到新状态。</dd></div>
-        <div><dt>订单归属</dt><dd>另一个测试账号的订单未进入当前买家的查询结果。</dd></div>
-      </dl>
-      <p class="case-note">WooCommerce 联调在本机用虚拟订单执行。Dify 公开演示调用独立的模拟订单服务。</p>
+    <section class="case-section" id="try-agent">
+      <h2>产品界面</h2>
+      <p>浏览器按商品库和店铺规则匹配。订单、审核和人工回复都在本机模拟。</p>
+      <div class="shots"><figure><a href="support.html" aria-label="从在售款里挑卫衣，进入客服"><img width="780" height="1688" src="images/apparel390.webp" alt="从在售款里挑卫衣的实际操作画面"></a><figcaption>从在售款里挑卫衣</figcaption></figure><figure><a href="support.html" aria-label="同款订单由买家确认，进入客服"><img width="780" height="1688" src="images/orders390.webp" alt="同款订单由买家确认的实际操作画面"></a><figcaption>同款订单由买家确认</figcaption></figure><figure><a href="support.html" aria-label="商家审核和上下架，进入客服"><img width="780" height="1688" src="images/desk390.webp" alt="商家审核和上下架的实际操作画面"></a><figcaption>商家审核和上下架</figcaption></figure></div>
     </section>
-    <div class="case-footer"><a class="button" href="./#library">返回项目库</a><a class="card-link" href="hengji.html">阅读衡记案例 <span aria-hidden="true">↗</span></a></div>
+    <section class="case-section" id="merchant">
+      <h2>设计取舍</h2>
+      <dl class="case-checks"><div><dt>选款时保留条件</dt><dd>从 245 款服饰的 444 个款色中筛选。先说「推荐一件卫衣」，再加一句「黑色的，200 以内」，即可缩小范围。下架的款色不会进入新推荐。</dd></div><div><dt>换码前先确认</dt><dd>同款多单时先请买家选一笔。已签收的灰色卫衣可以从 M 换到 L，确认前允许修改。商家审核通过后，买家能查到「待寄回」。</dd></div></dl>
+
+    </section>
+    <div class="case-footer"><a class="button primary" href="support.html">进入客服 ↗</a><a class="card-link" href="./#projects">返回项目库 ↗</a></div>
   </main>
-</body>
-</html>
+</body></html>

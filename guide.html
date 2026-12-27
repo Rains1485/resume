@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fffdf8">
+  <title>择物 AI · 网页体验</title>
+  <link rel="stylesheet" href="experience.css">
+  <script defer src="products.js"></script>
+  <script defer src="experience.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body class="guide">
+  <div class="shell">
+    <header>
+      <a href="./#zewu" aria-label="返回简历项目库" title="返回简历">←</a>
+      <div class="identity"><h1>择物 AI</h1><small>网页体验 · 模拟商品</small></div>
+      <button id="restart">新对话</button>
+      <button id="prefs">偏好</button><button id="cart" class="solid">购物车 <span id="amount">0</span></button>
+    </header>
+    <main>
+      <div class="stream">
+        <section class="welcome">
+          <div>
+            <h2>今天想挑点什么？</h2>
+            <p>告诉我预算和用途，一起比较合适的商品。</p>
+          </div>
+          <img width="220" height="147" src="images/zewu.webp" alt="">
+        </section>
+        <div id="thread" role="log" aria-live="polite" aria-label="对话记录"></div>
+        <div id="suggestions" class="chips"></div>
+        <noscript>请启用 JavaScript 后使用交互功能。</noscript>
+      </div>
+    </main>
+    <footer>
+      <form id="composer">
+        <input id="query" type="text" aria-label="输入消息" placeholder="如 8000 元以内的轻薄本" autocomplete="off" maxlength="160" required>
+        <button class="solid" aria-label="发送消息">↑</button>
+      </form>
+      <small>浏览器本地匹配 · 仅供体验，不会产生真实交易。</small>
+    </footer>
+  </div>
+  <dialog aria-labelledby="sheet-title">
+    <div class="sheet-head"><h2 id="sheet-title"></h2><button aria-label="关闭" id="close">×</button></div>
+    <div id="panel"></div>
+  </dialog>
+  <div class="toast" role="status" hidden></div>
+</body></html>

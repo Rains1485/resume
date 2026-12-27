@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fffdf8">
+  <title>栖间 · 服饰客服 · 网页体验</title>
+  <link rel="stylesheet" href="experience.css">
+  <script defer src="wardrobe.js"></script>
+  <script defer src="experience.js"></script>
+  <script defer src="support.js"></script>
+</head>
+<body class="support">
+  <div class="shell">
+    <header>
+      <a href="./#ecommerce" aria-label="返回简历项目库" title="返回简历">←</a>
+      <div class="identity"><h1>栖间 · 服饰客服</h1><small>网页体验 · 模拟订单</small></div>
+      <button id="restart">新对话</button>
+      <button id="desk" class="solid">商家工作台</button>
+    </header>
+    <main>
+      <div class="stream">
+        <section class="welcome">
+          <div>
+            <h2>你好，这里是栖间。</h2>
+            <p>我可以帮你挑衣服、查订单和办理退换货。</p>
+          </div>
+          <img width="220" height="147" src="images/qijian.webp" alt="">
+        </section>
+        <div id="thread" role="log" aria-live="polite" aria-label="对话记录"></div>
+        <div id="suggestions" class="chips"></div>
+        <noscript>请启用 JavaScript 后使用交互功能。</noscript>
+      </div>
+    </main>
+    <footer>
+      <form id="composer">
+        <input id="query" type="text" aria-label="输入消息" placeholder="如 推荐一件黑色卫衣" autocomplete="off" maxlength="160" required>
+        <button class="solid" aria-label="发送消息">↑</button>
+      </form>
+      <small>浏览器本地匹配 · 仅供体验，不会提交真实售后。</small>
+    </footer>
+  </div>
+  <dialog aria-labelledby="sheet-title">
+    <div class="sheet-head"><h2 id="sheet-title"></h2><button aria-label="关闭" id="close">×</button></div>
+    <div id="panel"></div>
+  </dialog>
+  <div class="toast" role="status" hidden></div>
+</body></html>

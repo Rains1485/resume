@@ -26,13 +26,17 @@ for (const popover of document.querySelectorAll('[popover]')) {
     popover.hidePopover();
   });
 }
-window.addEventListener('hashchange', () => {
-  const target = document.getElementById(location.hash.slice(1));
+function resolveAnchor() {
+  const aliases = {'#try-service':'support.html','#try-health':'https://rains1485.github.io/hengji/'};
+  if (Object.hasOwn(aliases, location.hash)) { location.replace(aliases[location.hash]); return; }
+  const target = document.getElementById(location.hash.slice(1))?.closest(".library-card");
   if (cards.includes(target) && target.hidden) {
     filterProjects('all');
     target.scrollIntoView();
   }
-});
+}
+window.addEventListener("hashchange",resolveAnchor);
+resolveAnchor();
 
 const navigation = [...document.querySelectorAll('.desktop-nav a')];
 const sections = navigation.map(link => document.getElementById(link.hash.slice(1)));
@@ -55,68 +59,6 @@ function scheduleNavigationUpdate() {
 window.addEventListener('scroll', scheduleNavigationUpdate, {passive: true});
 window.addEventListener('resize', scheduleNavigationUpdate);
 updateNavigation();
-
-const demos = {
-  service: {
-    embed: 'https://udify.app/chatbot/JWC9uOgnAUEpsRsX',
-    guide: '先问「我买的黑色运动鞋发货了吗？」，再回复「第一个」。',
-  },
-  health: {
-    guide: '从「手动记录」录入一个水煮鸡蛋，核对并保存。也可以拍照识别，再修改草稿。',
-  },
-};
-const windowElement = document.getElementById('live-window');
-const frame = document.getElementById('live-frame');
-const heading = document.getElementById('live-window-title');
-const instructions = document.getElementById('live-instructions');
-const external = document.getElementById('live-external');
-const status = document.getElementById('live-status');
-const promptControls = document.getElementById('live-prompts');
-const copyStatus = document.getElementById('copy-status');
-const orderPrompts = [...document.querySelectorAll('[data-example-prompt]')].map(prompt => prompt.textContent);
-let loadingTimer;
-for (const button of document.querySelectorAll('[data-launch]')) {
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    const demo = demos[button.dataset.launch];
-    const card = button.closest('.live-card');
-    heading.textContent = card.querySelector('h3').textContent;
-    frame.title = heading.textContent + '现场体验';
-    frame.allow = button.dataset.launch === 'health' ? 'camera; microphone' : '';
-    instructions.textContent = demo.guide;
-    external.href = card.querySelector('.demo-external').href;
-    promptControls.hidden = button.dataset.launch !== 'service';
-    copyStatus.textContent = '';
-    status.textContent = '正在加载体验页面…';
-    status.hidden = false;
-    windowElement.showModal();
-    frame.src = demo.embed ?? external.href;
-    clearTimeout(loadingTimer);
-    loadingTimer = setTimeout(() => {
-      status.textContent = '页面加载时间较长，可以在新标签页继续体验。';
-    }, 5500);
-  });
-}
-frame.addEventListener('load', () => {
-  if (!windowElement.open || !frame.hasAttribute('src')) return;
-  clearTimeout(loadingTimer);
-  status.hidden = true;
-});
-windowElement.addEventListener('close', () => {
-  clearTimeout(loadingTimer);
-  frame.removeAttribute('src');
-});
-promptControls.addEventListener('click', async event => {
-  const button = event.target.closest('button[data-prompt-index]');
-  if (!button) return;
-  const prompt = orderPrompts[Number(button.dataset.promptIndex)];
-  try {
-    await navigator.clipboard.writeText(prompt);
-    if (windowElement.open && !promptControls.hidden) copyStatus.textContent = '已复制「' + prompt + '」';
-  } catch {
-    if (windowElement.open && !promptControls.hidden) copyStatus.textContent = '可选中「' + prompt + '」手动复制';
-  }
-});
 
 for (const diagram of document.querySelectorAll('[data-diagram]')) {
   const detail = diagram.querySelector('.diagram-detail');
